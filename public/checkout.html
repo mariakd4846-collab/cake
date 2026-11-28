@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Корзина и оформление заказа — Lavanda Cake</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/cart.js"></script>
+</head>
+<body>
+
+    <header style="padding: 1.25rem 0; background: linear-gradient(to right, var(--plum-soft), #fff); border-bottom: 1px solid rgba(135,116,179,0.15); position: sticky; top: 0; z-index: 100; backdrop-filter: blur(8px);">
+        <div class="container" style="display: flex; justify-content: space-between; align-items: center; gap: 2rem;">
+            <a href="index.html" class="font-display" style="font-size: 1.6rem; font-weight: 700; color: var(--choco); text-decoration: none;">Lavanda Cake</a>
+            <nav style="display: flex; gap: 2rem; font-weight: 600; font-size: 0.95rem; align-items: center;">
+                <a href="catalog.html" style="color: var(--choco);">Каталог</a>
+                <a href="bento-cakes.html" style="color: var(--choco);">Собрать бенто</a>
+                <a href="about.html" style="color: var(--choco);">О нас</a>
+                <a href="contacts.html" style="color: var(--choco);">Контакты</a>
+            </nav>
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <a href="profile.html" style="color: var(--choco); font-weight: 600; font-size: 0.9rem; text-decoration: none;">👤 Кабинет</a>
+                <a href="checkout.html" class="btn btn-primary" style="padding: 0.5rem 1rem; font-size: 0.85rem;">🛒 Корзина</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container section">
+        <div class="section-heading left">
+            <span class="eyebrow">Корзина</span>
+            <h1 class="section-title">Оформление заказа</h1>
+            <p class="section-subtitle">Проверьте состав заказа, укажите способ получения и контакты для связи.</p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; align-items: start; margin-top: 2rem;">
+            <!-- Список товаров в корзине -->
+            <div class="benefit-card" style="padding: 1.75rem;">
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                    <h2 style="font-family: var(--font-display); font-size: 1.4rem; margin: 0;">Ваш заказ</h2>
+                    <button type="button" id="clear-cart-btn" class="btn btn-outline" style="padding: 0.35rem 0.8rem; font-size: 0.8rem; color: #c53030; border-color: rgba(197,48,48,0.3);" onclick="handleClearCart()">Очистить корзину</button>
+                </div>
+
+                <div id="cart-items-list" style="display: flex; flex-direction: column; gap: 1rem;"></div>
+
+                <div style="border-top: 1px solid rgba(46,30,35,0.12); margin-top: 1.5rem; padding-top: 1rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.95rem;">
+                    <div style="display: flex; justify-content: space-between;">
+                        <span>Товары:</span>
+                        <strong id="summary-subtotal">0 ₽</strong>
+                    </div>
+                    <div style="display: flex; justify-content: space-between;">
+                        <span>Доставка:</span>
+                        <strong id="summary-delivery">400 ₽</strong>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; font-size: 1.2rem; color: var(--plum); margin-top: 0.5rem;">
+                        <strong>Итого:</strong>
+                        <strong id="summary-total">0 ₽</strong>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Форма оформления -->
+            <div class="benefit-card" style="padding: 1.75rem;">
+                <h2 style="font-family: var(--font-display); font-size: 1.4rem; margin-bottom: 0.5rem;">Данные получателя</h2>
+                <p id="auth-prefill-note" style="font-size: 0.82rem; color: var(--plum); margin-bottom: 1rem; display: none;"></p>
+
+                <form id="order-form" style="display: flex; flex-direction: column; gap: 1rem;">
+                    <div>
+                        <label style="font-size: 0.85rem; font-weight: 600;">Ваше имя</label>
+                        <input type="text" id="cust-name" required placeholder="Алина" style="width: 100%; padding: 0.75rem; border: 1px solid rgba(46,30,35,0.15); border-radius: 10px; margin-top: 4px; font-family: inherit;">
+                    </div>
+                    <div>
+                        <label style="font-size: 0.85rem; font-weight: 600;">Телефон</label>
+                        <input type="tel" id="cust-phone" required placeholder="+7 (999) 000-00-00" style="width: 100%; padding: 0.75rem; border: 1px solid rgba(46,30,35,0.15); border-radius: 10px; margin-top: 4px; font-family: inherit;">
+                    </div>
+                    <div>
+                        <label style="font-size: 0.85rem; font-weight: 600;">Способ получения</label>
+                        <select id="delivery-type" onchange="handleDeliveryTypeChange()" style="width: 100%; padding: 0.75rem; border: 1px solid rgba(46,30,35,0.15); border-radius: 10px; margin-top: 4px; font-family: inherit; background: #fff;">
+                            <option value="courier">Курьерская доставка</option>
+                            <option value="pickup">Самовывоз (ул. Ленина, 6 — 0 ₽)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label style="font-size: 0.85rem; font-weight: 600;">Адрес доставки (или «Самовывоз»)</label>
+                        <input type="text" id="cust-address" required placeholder="Улица, дом, квартира" style="width: 100%; padding: 0.75rem; border: 1px solid rgba(46,30,35,0.15); border-radius: 10px; margin-top: 4px; font-family: inherit;">
+                    </div>
+                    <div>
+                        <label style="font-size: 0.85rem; font-weight: 600;">Надпись на торте и пожелания</label>
+                        <textarea id="cust-comment" rows="3" placeholder="Например: надпись «С днём рождения!» кремом сиреневого цвета" style="width: 100%; padding: 0.75rem; border: 1px solid rgba(46,30,35,0.15); border-radius: 10px; margin-top: 4px; font-family: inherit;"></textarea>
+                    </div>
+                    <button type="submit" id="submit-order-btn" class="btn btn-primary" style="width: 100%; justify-content: center;">Подтвердить заказ</button>
+                    <div id="order-feedback" style="font-size: 0.9rem; font-weight: 600; text-align: center;"></div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        let cachedProfile = null;
+
+        function calcDelivery(subtotal) {
+            if (subtotal === 0) return 0;
+            const type = document.getElementById('delivery-type')?.value;
+            if (type === 'pickup' || subtotal >= 5000) return 0;
+            return 400;
+        }
+
+        function handleDeliveryTypeChange() {
+            const type = document.getElementById('delivery-type').value;
+            const addrInput = document.getElementById('cust-address');
+            if (type === 'pickup') {
+                addrInput.value = 'Самовывоз: ул. Ленина, 6';
+            } else if (cachedProfile && cachedProfile.default_address) {
+                addrInput.value = cachedProfile.default_address;
+            } else if (addrInput.value === 'Самовывоз: ул. Ленина, 6') {
+                addrInput.value = '';
+            }
+            renderCheckoutCart();
+        }
+
+        function handleClearCart() {
+            if (getCart().length === 0) return;
+            clearCart();
+        }
+
+        function renderCheckoutCart() {
+            const listEl = document.getElementById('cart-items-list');
+            const clearBtn = document.getElementById('clear-cart-btn');
+            const cart = getCart();
+
+            if (clearBtn) {
+                clearBtn.style.display = cart.length > 0 ? 'inline-flex' : 'none';
+            }
+
+            if (cart.length === 0) {
+                listEl.innerHTML = `
+                    <p style="color: rgba(46,30,35,0.6);">Корзина пока пуста.</p>
+                    <a href="catalog.html" class="btn btn-outline" style="width: fit-content;">Перейти в каталог →</a>
+                `;
+            } else {
+                listEl.innerHTML = cart.map((item, idx) => `
+                    <div style="display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-bottom: 0.9rem; border-bottom: 1px solid rgba(46,30,35,0.08);">
+                        <div>
+                            <p style="font-weight: 700; color: var(--choco); margin: 0;">${item.name}</p>
+                            <p style="font-size: 0.85rem; color: rgba(46,30,35,0.65); margin: 0.2rem 0 0;">${Number(item.price).toLocaleString('ru-RU')} ₽ × ${item.qty || 1} = <strong>${(Number(item.price) * (item.qty || 1)).toLocaleString('ru-RU')} ₽</strong></p>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 0.35rem;">
+                            <button type="button" class="btn btn-outline" style="padding: 0.25rem 0.6rem;" title="Уменьшить" onclick="changeCartQty(${idx}, -1)">−</button>
+                            <span style="min-width: 1.5rem; text-align: center; font-weight: 700;">${item.qty || 1}</span>
+                            <button type="button" class="btn btn-outline" style="padding: 0.25rem 0.6rem;" title="Увеличить" onclick="changeCartQty(${idx}, 1)">+</button>
+                            <button type="button" class="btn btn-outline" style="padding: 0.25rem 0.65rem; color: #c53030; border-color: rgba(197,48,48,0.3);" title="Удалить товар" onclick="removeFromCart(${idx})">Удалить</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            const subtotal = getCartSubtotal();
+            const delivery = calcDelivery(subtotal);
+            const total = subtotal + delivery;
+
+            document.getElementById('summary-subtotal').textContent = `${subtotal.toLocaleString('ru-RU')} ₽`;
+            document.getElementById('summary-delivery').textContent = delivery === 0 ? 'Бесплатно' : `${delivery.toLocaleString('ru-RU')} ₽`;
+            document.getElementById('summary-total').textContent = `${total.toLocaleString('ru-RU')} ₽`;
+        }
+
+        function applyUserToForm(user) {
+            if (!user) return;
+            cachedProfile = user;
+            const note = document.getElementById('auth-prefill-note');
+            if (note) {
+                note.style.display = 'block';
+                note.textContent = `Вы вошли как ${user.name || user.email} — данные подставлены автоматически.`;
+            }
+            if (user.name) document.getElementById('cust-name').value = user.name;
+            if (user.phone) document.getElementById('cust-phone').value = user.phone;
+            if (user.default_address && document.getElementById('delivery-type').value === 'courier') {
+                document.getElementById('cust-address').value = user.default_address;
+            }
+        }
+
+        async function prefillFromProfile() {
+            const token = getAuthToken();
+            if (!token) return;
+
+            // Сначала мгновенно подставляем из localStorage, чтобы не было задержки
+            const localUser = getStoredUser();
+            if (localUser) applyUserToForm(localUser);
+
+            // Затем подтягиваем актуальные настройки с сервера
+            try {
+                const res = await fetch('/api/profile', {
+                    headers: { Authorization: `Bearer ${token}` }
+                });
+                if (!res.ok) return;
+                const freshUser = await res.json();
+                setAuthSession(token, freshUser);
+                applyUserToForm(freshUser);
+            } catch {}
+        }
+
+        document.getElementById('order-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const cart = getCart();
+            const feedback = document.getElementById('order-feedback');
+            const btn = document.getElementById('submit-order-btn');
+
+            if (cart.length === 0) {
+                feedback.style.color = '#c53030';
+                feedback.textContent = 'Корзина пуста — добавьте десерт перед оформлением.';
+                return;
+            }
+
+            const subtotal = getCartSubtotal();
+            const total_price = subtotal + calcDelivery(subtotal);
+            const headers = { 'Content-Type': 'application/json' };
+            const token = getAuthToken();
+            if (token) headers.Authorization = `Bearer ${token}`;
+
+            btn.disabled = true;
+            try {
+                const res = await fetch('/api/orders', {
+                    method: 'POST',
+                    headers,
+                    body: JSON.stringify({
+                        customer_name: document.getElementById('cust-name').value.trim(),
+                        phone: document.getElementById('cust-phone').value.trim(),
+                        address: document.getElementById('cust-address').value.trim(),
+                        comment: document.getElementById('cust-comment').value.trim(),
+                        total_price,
+                        items: cart
+                    })
+                });
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.error || 'Ошибка оформления заказа');
+
+                // Очищаем корзину и перерисовываем блок заказа
+                clearCart();
+                document.getElementById('cust-comment').value = '';
+                if (!token) e.target.reset();
+
+                feedback.style.color = 'var(--plum)';
+                feedback.innerHTML = token
+                    ? `Заказ #${data.orderId} оформлен и корзина очищена! <a href="profile.html" style="color: var(--choco); text-decoration: underline;">Открыть историю заказов →</a>`
+                    : `Заказ #${data.orderId} оформлен и корзина очищена!`;
+            } catch (err) {
+                feedback.style.color = '#c53030';
+                feedback.textContent = err.message;
+            } finally {
+                btn.disabled = false;
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderCheckoutCart();
+            prefillFromProfile();
+        });
+    </script>
+</body>
+</html>

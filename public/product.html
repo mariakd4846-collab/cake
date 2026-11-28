@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Детали товара — Lavanda Cake</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+</head>
+<body>
+
+    <!-- ШАПКА -->
+    <header style="padding: 1.25rem 0; background: linear-gradient(to right, var(--plum-soft), #fff); border-bottom: 1px solid rgba(135,116,179,0.15); position: sticky; top: 0; z-index: 100; backdrop-filter: blur(8px);">
+        <div class="container" style="display: flex; justify-content: space-between; align-items: center; gap: 2rem;">
+            <a href="index.html" class="font-display" style="font-size: 1.6rem; font-weight: 700; color: var(--choco); text-decoration: none;">Lavanda Cake</a>
+            <nav style="display: flex; gap: 2rem; font-weight: 600; font-size: 0.95rem; align-items: center;">
+                <a href="catalog.html" style="color: var(--choco);">Каталог</a>
+                <a href="bento-cakes.html" style="color: var(--choco);">Собрать бенто</a>
+                <a href="about.html" style="color: var(--choco);">О нас</a>
+                <a href="contacts.html" style="color: var(--choco);">Контакты</a>
+            </nav>
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <a href="profile.html" style="color: var(--choco); font-weight: 600; font-size: 0.9rem; text-decoration: none;">👤 Кабинет</a>
+                <a href="checkout.html" class="btn btn-primary" style="padding: 0.5rem 1rem; font-size: 0.85rem;">🛒 Корзина</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ТОВАР -->
+    <main class="container section">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start;" class="product-detail-grid">
+            <div>
+                <img id="prod-img" src="" alt="Десерт" style="width: 100%; border-radius: 1.5rem; object-fit: cover; max-height: 480px; box-shadow: 0 20px 40px -20px rgba(46,30,35,0.2);">
+            </div>
+            <div>
+                <span id="prod-category" class="eyebrow">Категория</span>
+                <h1 id="prod-name" class="section-title" style="margin: 0.5rem 0 1rem; font-size: 2.2rem;">Загрузка...</h1>
+                <p id="prod-price" style="font-size: 1.8rem; font-weight: 700; color: var(--plum); margin-bottom: 1.25rem;">0 ₽</p>
+                
+                <p id="prod-desc" style="color: rgba(46,30,35,0.75); line-height: 1.6; margin-bottom: 1.5rem;">
+                    Описание товара загружается...
+                </p>
+
+                <!-- Фишка: Выбор размера / веса порции -->
+                <div style="margin-bottom: 1.5rem;">
+                    <label style="font-size: 0.85rem; font-weight: 700; display: block; margin-bottom: 0.5rem;">Выберите размер порции:</label>
+                    <div style="display: flex; gap: 0.75rem;">
+                        <button type="button" class="btn btn-outline" style="padding: 0.5rem 1rem; font-size: 0.8rem; border-color: var(--plum); background: var(--plum-soft);" onclick="setPortion('standard')">Стандарт (<span id="base-weight">400 г</span>)</button>
+                        <button type="button" class="btn btn-outline" style="padding: 0.5rem 1rem; font-size: 0.8rem;" onclick="setPortion('maxi')">Maxi (+ 690 ₽)</button>
+                    </div>
+                </div>
+
+                <!-- Блок характеристик, КБЖУ и аллергенов -->
+                <div class="benefit-card" style="padding: 1.25rem; margin-bottom: 1.5rem; background: #fff;">
+                    <h4 style="margin-bottom: 0.75rem; font-size: 0.95rem; color: var(--choco);">📋 Состав и пищевая ценность (на 100 г):</h4>
+                    <p style="font-size: 0.88rem; color: rgba(46,30,35,0.75); margin-bottom: 0.3rem;">🍰 <strong>Начинка:</strong> <span id="prod-filling">—</span></p>
+                    <p style="font-size: 0.88rem; color: rgba(46,30,35,0.75); margin-bottom: 0.5rem;">🔥 <strong>Энергетическая ценность:</strong> <span id="prod-calories">—</span> ккал</p>
+                    
+                    <!-- БЖУ бейджи -->
+                    <div style="display: flex; gap: 0.5rem; margin-bottom: 0.75rem; font-size: 0.75rem; font-weight: 700;">
+                        <span style="background: var(--cream); padding: 0.2rem 0.5rem; border-radius: 6px;">Белки: <span id="prod-proteins">—</span> г</span>
+                        <span style="background: var(--cream); padding: 0.2rem 0.5rem; border-radius: 6px;">Жиры: <span id="prod-fats">—</span> г</span>
+                        <span style="background: var(--cream); padding: 0.2rem 0.5rem; border-radius: 6px;">Углеводы: <span id="prod-carbs">—</span> г</span>
+                    </div>
+
+                    <!-- Фишка: Предупреждение об аллергенах -->
+                    <div style="background: #fff5f5; border-left: 3px solid #e53e3e; padding: 0.5rem 0.75rem; font-size: 0.8rem; color: #c53030; border-radius: 0 6px 6px 0;">
+                        ⚠️ <strong>Аллергены:</strong> <span id="prod-allergens">информация уточняется</span>
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 1rem;">
+                    <button type="button" id="add-to-cart-btn" class="btn btn-primary" style="flex: 1; text-align: center; justify-content: center;">Добавить в корзину</button>
+                    <a href="checkout.html" class="btn btn-outline" style="border-color: rgba(46,30,35,0.2); color: var(--choco);">Быстрый заказ</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ФУТЕР -->
+    <footer style="background: var(--choco); color: #ede8f5; padding: 4rem 0 2rem; margin-top: 5rem; border-top: 1px solid rgba(255,255,255,0.08);">
+        <div class="container" style="display: grid; grid-template-columns: 2fr 1fr 1fr 1.2fr; gap: 2.5rem; padding-bottom: 3rem; border-bottom: 1px solid rgba(255,255,255,0.1);">
+            <div>
+                <a href="index.html" class="font-display" style="font-size: 1.6rem; font-weight: 700; color: #fff; text-decoration: none; display: inline-block; margin-bottom: 1rem;">Lavanda Cake</a>
+                <p style="color: #cbbdd9; font-size: 0.92rem; max-width: 320px; line-height: 1.6; margin-bottom: 1.2rem;">Авторская кондитерская бенто-тортов и десертов ручной работы. Превращаем важные моменты в сладкие воспоминания.</p>
+            </div>
+            <div>
+                <h4 style="color: #fff; margin-bottom: 1.1rem; font-size: 1rem; font-weight: 600;">Навигация</h4>
+                <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.6rem;">
+                    <li><a href="catalog.html" style="color: #cbbdd9; text-decoration: none; font-size: 0.9rem;">Каталог десертов</a></li>
+                    <li><a href="bento-cakes.html" style="color: #cbbdd9; text-decoration: none; font-size: 0.9rem;">Бенто-торты</a></li>
+                    <li><a href="about.html" style="color: #cbbdd9; text-decoration: none; font-size: 0.9rem;">О нас</a></li>
+                    <li><a href="contacts.html" style="color: #cbbdd9; text-decoration: none; font-size: 0.9rem;">Контакты</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 style="color: #fff; margin-bottom: 1.1rem; font-size: 1rem; font-weight: 600;">Покупателям</h4>
+                <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.6rem;">
+                    <li><a href="profile.html" style="color: #cbbdd9; text-decoration: none; font-size: 0.9rem;">Личный кабинет</a></li>
+                    <li><a href="checkout.html" style="color: #cbbdd9; text-decoration: none; font-size: 0.9rem;">Оформление заказа</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 style="color: #fff; margin-bottom: 1.1rem; font-size: 1rem; font-weight: 600;">Контакты</h4>
+                <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.6rem; color: #cbbdd9; font-size: 0.9rem;">
+                    <li>📍 Новосибирск, ул. Ленина, 6</li>
+                    <li>📞 <a href="tel:+79990000000" style="color: #fff; text-decoration: none; font-weight: 600;">+7 (999) 000-00-00</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="container" style="padding-top: 1.8rem; text-align: center; color: #9c8ca8; font-size: 0.85rem;">
+            <p>&copy; 2026 Lavanda Cake. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <!-- СКРИПТ ЗАГРУЗКИ ИЗ SUPABASE -->
+    <script>
+        let currentProduct = null;
+        let selectedPortionPrice = 0;
+
+        async function loadProductDetail() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const productId = urlParams.get('id') || 1;
+
+            try {
+                const res = await fetch(`/api/products/${productId}`);
+                if (!res.ok) throw new Error('Товар не найден');
+                const product = await res.json();
+
+                currentProduct = product;
+                selectedPortionPrice = Number(product.price);
+
+                document.getElementById('prod-category').textContent = product.category || 'Десерт';
+                document.getElementById('prod-name').textContent = product.name;
+                document.getElementById('prod-price').textContent = `${Number(product.price).toLocaleString('ru-RU')} ₽`;
+                document.getElementById('prod-desc').textContent = product.description || '';
+                document.getElementById('prod-filling').textContent = product.filling || 'Классическая';
+                document.getElementById('base-weight').textContent = product.weight || '400 г';
+                document.getElementById('prod-img').src = product.image_url || '';
+
+                document.getElementById('prod-calories').textContent = product.calories ?? '—';
+                document.getElementById('prod-proteins').textContent = product.proteins ?? '—';
+                document.getElementById('prod-fats').textContent = product.fats ?? '—';
+                document.getElementById('prod-carbs').textContent = product.carbs ?? '—';
+                document.getElementById('prod-allergens').textContent = product.allergens || 'Без аллергенов';
+
+                document.getElementById('add-to-cart-btn').addEventListener('click', () => {
+                    const cart = JSON.parse(localStorage.getItem('lavanda_cart')) || [];
+                    cart.push({ ...product, price: selectedPortionPrice });
+                    localStorage.setItem('lavanda_cart', JSON.stringify(cart));
+                    alert(`Товар «${product.name}» добавлен в корзину!`);
+                });
+            } catch (err) {
+                console.error(err);
+                alert('Не удалось загрузить товар.');
+                window.location.href = 'catalog.html';
+            }
+        }
+
+        function setPortion(type) {
+            if (!currentProduct) return;
+            const priceEl = document.getElementById('prod-price');
+            if (type === 'maxi') {
+                selectedPortionPrice = Number(currentProduct.price) + 690;
+            } else {
+                selectedPortionPrice = Number(currentProduct.price);
+            }
+            priceEl.textContent = `${selectedPortionPrice.toLocaleString('ru-RU')} ₽`;
+        }
+
+        document.addEventListener('DOMContentLoaded', loadProductDetail);
+    </script>
+</body>
+</html>

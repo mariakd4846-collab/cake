@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Личный кабинет — Lavanda Cake</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/cart.js"></script>
+</head>
+<body>
+
+    <header style="padding: 1.25rem 0; background: linear-gradient(to right, var(--plum-soft), #fff); border-bottom: 1px solid rgba(135,116,179,0.15); position: sticky; top: 0; z-index: 100; backdrop-filter: blur(8px);">
+        <div class="container" style="display: flex; justify-content: space-between; align-items: center; gap: 2rem;">
+            <a href="index.html" class="font-display" style="font-size: 1.6rem; font-weight: 700; color: var(--choco); text-decoration: none;">Lavanda Cake</a>
+            <nav style="display: flex; gap: 2rem; font-weight: 600; font-size: 0.95rem; align-items: center;">
+                <a href="catalog.html" style="color: var(--choco);">Каталог</a>
+                <a href="bento-cakes.html" style="color: var(--choco);">Собрать бенто</a>
+                <a href="about.html" style="color: var(--choco);">О нас</a>
+                <a href="contacts.html" style="color: var(--choco);">Контакты</a>
+            </nav>
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <a href="profile.html" style="color: var(--plum); font-weight: 700; font-size: 0.9rem; text-decoration: none;">👤 Кабинет</a>
+                <a href="checkout.html" class="btn btn-primary" style="padding: 0.5rem 1rem; font-size: 0.85rem;">🛒 Корзина</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container section">
+        <!-- БЛОК ВХОДА И РЕГИСТРАЦИИ -->
+        <section id="auth-section" style="max-width: 480px; margin: 0 auto;">
+            <div class="section-heading" style="margin-bottom: 1.5rem;">
+                <span class="eyebrow">Аккаунт</span>
+                <h1 class="section-title" style="font-size: 2rem;">Вход и регистрация</h1>
+                <p class="section-subtitle">Войдите, чтобы сохранять адрес и смотреть историю заказов.</p>
+            </div>
+
+            <div style="display: flex; gap: 0.75rem; margin-bottom: 1.25rem;">
+                <button type="button" id="tab-login" class="btn btn-primary" style="flex: 1; justify-content: center;" onclick="switchAuthTab('login')">Вход</button>
+                <button type="button" id="tab-register" class="btn btn-outline" style="flex: 1; justify-content: center;" onclick="switchAuthTab('register')">Регистрация</button>
+            </div>
+
+            <div class="benefit-card" style="padding: 1.75rem;">
+                <form id="login-form" style="display: flex; flex-direction: column; gap: 1rem;">
+                    <div>
+                        <label style="font-size: 0.85rem; font-weight: 600;">Email</label>
+                        <input type="email" id="login-email" required placeholder="you@example.com" style="width: 100%; padding: 0.75rem; border: 1px solid rgba(46,30,35,0.15); border-radius: 10px; margin-top: 4px; font-family: inherit;">
+                    </div>
+                    <div>
+                        <label style="font-size: 0.85rem; font-weight: 600;">Пароль</label>
+                        <input type="password" id="login-password" required placeholder="••••••••" style="width: 100%; padding: 0.75rem; border: 1px solid rgba(46,30,35,0.15); border-radius: 10px; margin-top: 4px; font-family: inherit;">
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">Войти</button>
+                </form>
+
+                <form id="register-form" style="display: none; flex-direction: column; gap: 1rem;">
+                    <div>
+                        <label style="font-size: 0.85rem; font-weight: 600;">Имя</label>
+                        <input type="text" id="reg-name" required placeholder="Алина" style="width: 100%; padding: 0.75rem; border: 1px solid rgba(46,30,35,0.15); border-radius: 10px; margin-top: 4px; font-family: inherit;">
+                    </div>
+                    <div>
+                        <label style="font-size: 0.85rem; font-weight: 600;">Email</label>
+                        <input type="email" id="reg-email" required placeholder="you@example.com" style="width: 100%; padding: 0.75rem; border: 1px solid rgba(46,30,35,0.15); border-radius: 10px; margin-top: 4px; font-family: inherit;">
+                    </div>
+                    <div>
+                        <label style="font-size: 0.85rem; font-weight: 600;">Телефон</label>
+                        <input type="tel" id="reg-phone" placeholder="+7 (999) 000-00-00" style="width: 100%; padding: 0.75rem; border: 1px solid rgba(46,30,35,0.15); border-radius: 10px; margin-top: 4px; font-family: inherit;">
+                    </div>
+                    <div>
+                        <label style="font-size: 0.85rem; font-weight: 600;">Пароль (минимум 4 символа)</label>
+                        <input type="password" id="reg-password" required minlength="4" placeholder="••••••••" style="width: 100%; padding: 0.75rem; border: 1px solid rgba(46,30,35,0.15); border-radius: 10px; margin-top: 4px; font-family: inherit;">
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">Создать аккаунт</button>
+                </form>
+
+                <p id="auth-message" style="margin-top: 1rem; font-size: 0.9rem; font-weight: 600; text-align: center; color: #c53030;"></p>
+            </div>
+        </section>
+
+        <!-- ЛИЧНЫЙ КАБИНЕТ АВТОРИЗОВАННОГО КЛИЕНТА -->
+        <section id="account-section" style="display: none;">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 2rem;">
+                <div>
+                    <span class="eyebrow">Личный кабинет</span>
+                    <h1 class="section-title" style="margin: 0.25rem 0;">Привет, <span id="account-greeting">гость</span>!</h1>
+                    <p style="font-size: 0.9rem; color: rgba(46,30,35,0.65);" id="account-email-label"></p>
+                </div>
+                <button type="button" class="btn btn-outline" onclick="handleLogout()">Выйти</button>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; align-items: start;">
+                <!-- Настройки аккаунта -->
+                <div class="benefit-card" style="padding: 1.75rem;">
+                    <h2 style="font-family: var(--font-display); font-size: 1.4rem; margin-bottom: 1rem;">Настройки аккаунта</h2>
+                    <form id="settings-form" style="display: flex; flex-direction: column; gap: 1rem;">
+                        <div>
+                            <label style="font-size: 0.85rem; font-weight: 600;">Имя</label>
+                            <input type="text" id="set-name" required style="width: 100%; padding: 0.75rem; border: 1px solid rgba(46,30,35,0.15); border-radius: 10px; margin-top: 4px; font-family: inherit;">
+                        </div>
+                        <div>
+                            <label style="font-size: 0.85rem; font-weight: 600;">Телефон</label>
+                            <input type="tel" id="set-phone" style="width: 100%; padding: 0.75rem; border: 1px solid rgba(46,30,35,0.15); border-radius: 10px; margin-top: 4px; font-family: inherit;">
+                        </div>
+                        <div>
+                            <label style="font-size: 0.85rem; font-weight: 600;">Адрес доставки по умолчанию</label>
+                            <input type="text" id="set-address" placeholder="Город, улица, дом, квартира" style="width: 100%; padding: 0.75rem; border: 1px solid rgba(46,30,35,0.15); border-radius: 10px; margin-top: 4px; font-family: inherit;">
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">Сохранить настройки</button>
+                        <p id="settings-message" style="font-size: 0.9rem; font-weight: 600; text-align: center; color: var(--plum);"></p>
+                    </form>
+                </div>
+
+                <!-- История заказов -->
+                <div class="benefit-card" style="padding: 1.75rem;">
+                    <h2 style="font-family: var(--font-display); font-size: 1.4rem; margin-bottom: 1rem;">История заказов</h2>
+                    <div id="orders-history-list" style="display: flex; flex-direction: column; gap: 1rem;">
+                        <p style="color: rgba(46,30,35,0.6);">Загружаем заказы...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ПАНЕЛЬ АДМИНИСТРАТОРА (видна только при входе под ADMIN_EMAIL) -->
+            <div id="admin-panel" style="display: none; margin-top: 3rem; padding-top: 2rem; border-top: 2px dashed rgba(135,116,179,0.35);">
+                <div style="margin-bottom: 1.5rem;">
+                    <span class="eyebrow">Режим кондитера / администратора</span>
+                    <h2 class="section-title" style="font-size: 1.75rem; margin: 0.25rem 0;">Управление заказами и витриной</h2>
+                </div>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 2rem; align-items: start;">
+                    <div class="benefit-card" style="padding: 1.75rem;">
+                        <h3 style="font-family: var(--font-display); font-size: 1.3rem; margin-bottom: 1rem;">Все заказы клиентов</h3>
+                        <div id="admin-orders-list" style="display: flex; flex-direction: column; gap: 1rem;">
+                            <p style="color: rgba(46,30,35,0.6);">Загружаем заказы...</p>
+                        </div>
+                    </div>
+
+                    <div class="benefit-card" style="padding: 1.75rem;">
+                        <h3 style="font-family: var(--font-display); font-size: 1.3rem; margin-bottom: 1rem;">Добавить новый десерт в каталог</h3>
+                        <form id="admin-add-product-form" style="display: flex; flex-direction: column; gap: 0.85rem;">
+                            <input type="text" id="adm-prod-name" required placeholder="Название (напр. Бенто «Черника-Лимон»)" style="padding: 0.7rem; border: 1px solid rgba(46,30,35,0.15); border-radius: 10px; font-family: inherit;">
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem;">
+                                <input type="text" id="adm-prod-cat" required placeholder="Категория (Бенто-торты)" style="padding: 0.7rem; border: 1px solid rgba(46,30,35,0.15); border-radius: 10px; font-family: inherit;">
+                                <input type="number" id="adm-prod-price" required placeholder="Цена, ₽" style="padding: 0.7rem; border: 1px solid rgba(46,30,35,0.15); border-radius: 10px; font-family: inherit;">
+                            </div>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem;">
+                                <input type="text" id="adm-prod-weight" placeholder="Вес (400 г)" style="padding: 0.7rem; border: 1px solid rgba(46,30,35,0.15); border-radius: 10px; font-family: inherit;">
+                                <input type="number" id="adm-prod-kcal" placeholder="Ккал на 100 г" style="padding: 0.7rem; border: 1px solid rgba(46,30,35,0.15); border-radius: 10px; font-family: inherit;">
+                            </div>
+                            <input type="text" id="adm-prod-filling" placeholder="Начинка" style="padding: 0.7rem; border: 1px solid rgba(46,30,35,0.15); border-radius: 10px; font-family: inherit;">
+                            <input type="text" id="adm-prod-allergens" placeholder="Аллергены" style="padding: 0.7rem; border: 1px solid rgba(46,30,35,0.15); border-radius: 10px; font-family: inherit;">
+                            <input type="url" id="adm-prod-img" placeholder="Ссылка на фото (https://...)" style="padding: 0.7rem; border: 1px solid rgba(46,30,35,0.15); border-radius: 10px; font-family: inherit;">
+                            <textarea id="adm-prod-desc" rows="2" placeholder="Описание десерта" style="padding: 0.7rem; border: 1px solid rgba(46,30,35,0.15); border-radius: 10px; font-family: inherit;"></textarea>
+                            <button type="submit" class="btn btn-primary" style="justify-content: center;">Добавить в каталог</button>
+                            <p id="adm-prod-msg" style="font-size: 0.88rem; font-weight: 600; text-align: center; color: var(--plum);"></p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        function switchAuthTab(tab) {
+            const isLogin = tab === 'login';
+            document.getElementById('login-form').style.display = isLogin ? 'flex' : 'none';
+            document.getElementById('register-form').style.display = isLogin ? 'none' : 'flex';
+            document.getElementById('tab-login').className = isLogin ? 'btn btn-primary' : 'btn btn-outline';
+            document.getElementById('tab-register').className = !isLogin ? 'btn btn-primary' : 'btn btn-outline';
+            document.getElementById('auth-message').textContent = '';
+        }
+
+        function handleLogout() {
+            clearAuthSession();
+            showAuthView();
+        }
+
+        function showAuthView() {
+            document.getElementById('auth-section').style.display = 'block';
+            document.getElementById('account-section').style.display = 'none';
+        }
+
+        function repeatOrder(items) {
+            if (!Array.isArray(items) || items.length === 0) {
+                showToast('В этом заказе нет сохранённых позиций');
+                return;
+            }
+            items.forEach((item) => {
+                const count = item.qty || 1;
+                for (let i = 0; i < count; i++) addToCart(item, true);
+            });
+            showToast('Позиции из заказа добавлены в корзину');
+            window.location.href = 'checkout.html';
+        }
+
+        async function loadAccountData() {
+            const token = getAuthToken();
+            if (!token) {
+                showAuthView();
+                return;
+            }
+
+            try {
+                const profRes = await fetch('/api/profile', {
+                    headers: { Authorization: `Bearer ${token}` }
+                });
+                if (!profRes.ok) {
+                    clearAuthSession();
+                    showAuthView();
+                    return;
+                }
+                const user = await profRes.json();
+                setAuthSession(token, user);
+
+                document.getElementById('auth-section').style.display = 'none';
+                document.getElementById('account-section').style.display = 'block';
+                document.getElementById('account-greeting').textContent = user.name || 'клиент';
+                document.getElementById('account-email-label').textContent = user.email;
+                document.getElementById('set-name').value = user.name || '';
+                document.getElementById('set-phone').value = user.phone || '';
+                document.getElementById('set-address').value = user.default_address || '';
+
+                const ordersRes = await fetch('/api/orders/my', {
+                    headers: { Authorization: `Bearer ${token}` }
+                });
+                const orders = ordersRes.ok ? await ordersRes.json() : [];
+                renderOrdersHistory(orders);
+
+                if (user.is_admin) {
+                    document.getElementById('admin-panel').style.display = 'block';
+                    loadAdminOrders();
+                } else {
+                    document.getElementById('admin-panel').style.display = 'none';
+                }
+            } catch {
+                showAuthView();
+            }
+        }
+
+        function renderOrdersHistory(orders) {
+            const box = document.getElementById('orders-history-list');
+            if (!Array.isArray(orders) || orders.length === 0) {
+                box.innerHTML = '<p style="color: rgba(46,30,35,0.6);">У вас пока нет оформленных заказов.</p>';
+                return;
+            }
+            box.innerHTML = orders.map((ord) => {
+                const dateStr = ord.created_at ? new Date(ord.created_at).toLocaleDateString('ru-RU') : '';
+                const itemsText = Array.isArray(ord.items) && ord.items.length
+                    ? ord.items.map((i) => `${i.name} ×${i.qty || 1}`).join(', ')
+                    : (ord.comment || 'Состав не указан');
+                const safeItems = JSON.stringify(Array.isArray(ord.items) ? ord.items : []).replace(/'/g, '&#39;');
+                return `
+                    <div style="padding: 1rem; border-radius: 12px; background: var(--cream); border: 1px solid rgba(46,30,35,0.08);">
+                        <div style="display: flex; justify-content: space-between; font-weight: 700; margin-bottom: 0.3rem;">
+                            <span>Заказ #${ord.id}</span>
+                            <span style="color: var(--plum);">${Number(ord.total_price).toLocaleString('ru-RU')} ₽</span>
+                        </div>
+                        <p style="font-size: 0.85rem; color: rgba(46,30,35,0.75); margin-bottom: 0.45rem;">${itemsText}</p>
+                        <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.75rem;">
+                            <span style="font-size: 0.78rem; color: rgba(46,30,35,0.6);">Статус: <strong>${ord.status || 'Новый'}</strong>${dateStr ? ` · ${dateStr}` : ''}</span>
+                            <button type="button" class="btn btn-outline" style="padding: 0.25rem 0.75rem; font-size: 0.75rem;" onclick='repeatOrder(${safeItems})'>Повторить</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        async function loadAdminOrders() {
+            const box = document.getElementById('admin-orders-list');
+            try {
+                const res = await fetch('/api/admin/orders', {
+                    headers: { Authorization: `Bearer ${getAuthToken()}` }
+                });
+                const orders = await res.json();
+                if (!res.ok) throw new Error(orders.error || 'Ошибка загрузки');
+                if (!orders.length) {
+                    box.innerHTML = '<p style="color: rgba(46,30,35,0.6);">Заказов пока нет.</p>';
+                    return;
+                }
+                const statuses = ['Новый', 'Готовится', 'В пути', 'Доставлен', 'Отменён'];
+                box.innerHTML = orders.map((ord) => {
+                    const itemsText = Array.isArray(ord.items) && ord.items.length
+                        ? ord.items.map((i) => `${i.name} ×${i.qty || 1}`).join(', ')
+                        : '—';
+                    const options = statuses.map((st) => `<option value="${st}" ${(ord.status || 'Новый') === st ? 'selected' : ''}>${st}</option>`).join('');
+                    return `
+                        <div style="padding: 1rem; border-radius: 12px; background: var(--cream); border: 1px solid rgba(46,30,35,0.08);">
+                            <div style="display: flex; justify-content: space-between; font-weight: 700;">
+                                <span>#${ord.id} · ${ord.customer_name || 'Клиент'} (${ord.phone || '—'})</span>
+                                <span style="color: var(--plum);">${Number(ord.total_price).toLocaleString('ru-RU')} ₽</span>
+                            </div>
+                            <p style="font-size: 0.82rem; color: rgba(46,30,35,0.75); margin: 0.35rem 0;">${itemsText}</p>
+                            <p style="font-size: 0.8rem; color: rgba(46,30,35,0.6); margin: 0 0 0.5rem;">Адрес: ${ord.address || '—'}${ord.comment ? ` · Пожелания: ${ord.comment}` : ''}</p>
+                            <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                <label style="font-size: 0.8rem; font-weight: 600;">Статус:</label>
+                                <select onchange="updateOrderStatus(${ord.id}, this.value)" style="padding: 0.35rem 0.6rem; border-radius: 8px; border: 1px solid rgba(46,30,35,0.2); font-family: inherit; font-size: 0.82rem; background: #fff;">
+                                    ${options}
+                                </select>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            } catch (err) {
+                box.innerHTML = `<p style="color: #c53030;">${err.message}</p>`;
+            }
+        }
+
+        async function updateOrderStatus(orderId, status) {
+            try {
+                const res = await fetch(`/api/admin/orders/${orderId}/status`, {
+                    method: 'PATCH',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        Authorization: `Bearer ${getAuthToken()}`
+                    },
+                    body: JSON.stringify({ status })
+                });
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.error || 'Ошибка смены статуса');
+                showToast(`Статус заказа #${orderId}: ${status}`);
+            } catch (err) {
+                showToast(err.message);
+            }
+        }
+
+        document.getElementById('admin-add-product-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const msg = document.getElementById('adm-prod-msg');
+            msg.textContent = '';
+            try {
+                const res = await fetch('/api/admin/products', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        Authorization: `Bearer ${getAuthToken()}`
+                    },
+                    body: JSON.stringify({
+                        name: document.getElementById('adm-prod-name').value,
+                        category: document.getElementById('adm-prod-cat').value,
+                        price: document.getElementById('adm-prod-price').value,
+                        weight: document.getElementById('adm-prod-weight').value,
+                        calories: document.getElementById('adm-prod-kcal').value,
+                        filling: document.getElementById('adm-prod-filling').value,
+                        allergens: document.getElementById('adm-prod-allergens').value,
+                        image_url: document.getElementById('adm-prod-img').value,
+                        description: document.getElementById('adm-prod-desc').value
+                    })
+                });
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.error || 'Ошибка добавления');
+                e.target.reset();
+                msg.textContent = `Товар «${data.name}» добавлен в каталог!`;
+                showToast(`Добавлен новый десерт: ${data.name}`);
+            } catch (err) {
+                msg.style.color = '#c53030';
+                msg.textContent = err.message;
+            }
+        });
+
+        document.getElementById('login-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const msg = document.getElementById('auth-message');
+            msg.textContent = '';
+            try {
+                const res = await fetch('/api/auth/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        email: document.getElementById('login-email').value.trim(),
+                        password: document.getElementById('login-password').value
+                    })
+                });
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.error || 'Ошибка входа');
+                setAuthSession(data.token, data.user);
+                loadAccountData();
+            } catch (err) {
+                msg.textContent = err.message;
+            }
+        });
+
+        document.getElementById('register-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const msg = document.getElementById('auth-message');
+            msg.textContent = '';
+            try {
+                const res = await fetch('/api/auth/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        name: document.getElementById('reg-name').value.trim(),
+                        email: document.getElementById('reg-email').value.trim(),
+                        phone: document.getElementById('reg-phone').value.trim(),
+                        password: document.getElementById('reg-password').value
+                    })
+                });
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.error || 'Ошибка регистрации');
+                setAuthSession(data.token, data.user);
+                loadAccountData();
+            } catch (err) {
+                msg.textContent = err.message;
+            }
+        });
+
+        document.getElementById('settings-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const msg = document.getElementById('settings-message');
+            msg.textContent = '';
+            try {
+                const res = await fetch('/api/profile', {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        Authorization: `Bearer ${getAuthToken()}`
+                    },
+                    body: JSON.stringify({
+                        name: document.getElementById('set-name').value.trim(),
+                        phone: document.getElementById('set-phone').value.trim(),
+                        default_address: document.getElementById('set-address').value.trim()
+                    })
+                });
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.error || 'Ошибка сохранения');
+                setAuthSession(getAuthToken(), data.user);
+                document.getElementById('account-greeting').textContent = data.user.name || 'клиент';
+                msg.textContent = 'Настройки сохранены!';
+            } catch (err) {
+                msg.textContent = err.message;
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', loadAccountData);
+    </script>
+</body>
+</html>

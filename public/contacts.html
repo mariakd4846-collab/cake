@@ -8,57 +8,163 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
-    <header style="padding: 1.5rem 0; border-bottom: 1px solid rgba(46,30,35,0.1);">
-        <div class="container" style="display: flex; justify-content: space-between; align-items: center;">
-            <a href="index.html" class="font-display" style="font-size: 1.5rem; font-weight: 700; color: var(--choco);">Lavanda Cake</a>
-            <nav style="display: flex; gap: 1.5rem; font-weight: 600; font-size: 0.9rem;">
-                <a href="catalog.html">Каталог</a>
-                <a href="bento-cakes.html">Бенто</a>
-                <a href="about.html">О нас</a>
-                <a href="contacts.html" class="text-plum">Контакты</a>
-            </nav>
+   <header style="padding: 1.25rem 0; background: linear-gradient(to right, var(--plum-soft), #fff); border-bottom: 1px solid rgba(135,116,179,0.15); position: sticky; top: 0; z-index: 100; backdrop-filter: blur(8px);">
+    <div class="container" style="display: flex; justify-content: space-between; align-items: center; gap: 2rem;">
+        <!-- Логотип -->
+        <a href="index.html" class="font-display" style="font-size: 1.6rem; font-weight: 700; color: var(--choco); text-decoration: none;">Lavanda Cake</a>
+        
+        <!-- Равномерное меню -->
+        <nav style="display: flex; gap: 2rem; font-weight: 600; font-size: 0.95rem; align-items: center;">
+            <a href="catalog.html" style="color: var(--choco); transition: color 0.2s;">Каталог</a>
+            <a href="bento-cakes.html" style="color: var(--choco); transition: color 0.2s;">Собрать бенто</a>
+            <a href="about.html" style="color: var(--choco); transition: color 0.2s;">О нас</a>
+            <a href="contacts.html" style="color: var(--choco); transition: color 0.2s;">Контакты</a>
+        </nav>
+
+        <!-- Правый блок: кабинет и корзина -->
+        <div style="display: flex; align-items: center; gap: 1rem;">
+            <a href="profile.html" style="color: var(--choco); font-weight: 600; font-size: 0.9rem; text-decoration: none; display: flex; align-items: center; gap: 4px;">👤 Кабинет</a>
+            <a href="checkout.html" class="btn btn-primary" style="padding: 0.5rem 1rem; font-size: 0.85rem;">🛒 Корзина</a>
         </div>
-    </header>
+    </div>
+</header>
 
     <section class="container section">
         <div class="section-heading left">
-            <span class="eyebrow">Контакты</span>
-            <h1 class="section-title">Приезжайте в студию или напишите</h1>
+            <span class="eyebrow">Контакты и доставка</span>
+            <h1 class="section-title">Приезжайте в студию или напишите нам</h1>
+            <p class="section-subtitle">Отвечаем в мессенджерах и по телефону в течение 10 минут. Самовывоз возможен ежедневно.</p>
         </div>
         
-        <div class="grid grid-2" style="margin-top: 2rem;">
+        <div class="grid grid-4" style="margin-top: 2rem;">
             <a href="tel:+79990000000" class="benefit-card" style="text-decoration: none;">
                 <div class="benefit-icon">📞</div>
                 <p style="font-size: 0.75rem; text-transform: uppercase; color: rgba(46,30,35,0.5);">Телефон</p>
-                <p style="font-family: var(--font-display); font-size: 1.25rem; color: var(--choco);">+7 (999) 000-00-00</p>
+                <p style="font-family: var(--font-display); font-size: 1.15rem; color: var(--choco); margin-top: 0.25rem;">+7 (999) 000-00-00</p>
             </a>
             <div class="benefit-card">
                 <div class="benefit-icon">📍</div>
-                <p style="font-size: 0.75rem; text-transform: uppercase; color: rgba(46,30,35,0.5);">Студия</p>
-                <p style="font-size: 0.9rem; color: var(--choco);">Новосибирск, ул. Ленина, 6</p>
+                <p style="font-size: 0.75rem; text-transform: uppercase; color: rgba(46,30,35,0.5);">Студия самовывоза</p>
+                <p style="font-size: 0.95rem; color: var(--choco); font-weight: 600; margin-top: 0.25rem;">Новосибирск, ул. Ленина, 6</p>
             </div>
             <div class="benefit-card">
                 <div class="benefit-icon">⏱</div>
                 <p style="font-size: 0.75rem; text-transform: uppercase; color: rgba(46,30,35,0.5);">Часы работы</p>
-                <p style="font-size: 0.9rem; color: var(--choco);">Ежедневно с 10:00 до 20:00</p>
+                <p style="font-size: 0.95rem; color: var(--choco); font-weight: 600; margin-top: 0.25rem;">Ежедневно 10:00 – 20:00</p>
             </div>
             <div class="benefit-card">
                 <div class="benefit-icon">✉️</div>
-                <p style="font-size: 0.75rem; text-transform: uppercase; color: rgba(46,30,35,0.5);">Почта</p>
-                <p style="font-size: 0.9rem; color: var(--choco);">hello@lavanda-cake.ru</p>
+                <p style="font-size: 0.75rem; text-transform: uppercase; color: rgba(46,30,35,0.5);">Почта для заказов</p>
+                <p style="font-size: 0.95rem; color: var(--choco); font-weight: 600; margin-top: 0.25rem;">hello@lavanda-cake.ru</p>
             </div>
-        </div>
-
-        <div class="cta-block" style="margin-top: 3rem; background: var(--plum-soft); border: none;">
-            <h2 style="font-size: 1.5rem;">Реквизиты</h2>
-            <p style="font-size: 0.85rem; text-align: left; max-width: 100%;">ИП Лаванда Кейк · ИНН 770412345678 · ОГРНИП 322774600012345<br>Юридический адрес: 123104, Новосибирск, ул. Ленина, 6, студия 3</p>
         </div>
     </section>
 
-    <footer style="padding: 2rem 0; text-align: center; border-top: 1px solid rgba(46,30,35,0.1); color: rgba(46,30,35,0.5); font-size: 0.85rem;">
-        <div class="container"><p>&copy; 2026 Lavanda Cake.</p></div>
+    <!-- ФОРМА ОБРАТНОЙ СВЯЗИ + УСЛОВИЯ ДОСТАВКИ -->
+    <section class="section bg-cream">
+        <div class="container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2.5rem;">
+            <!-- Форма -->
+            <div class="benefit-card" style="padding: 2rem;">
+                <span class="eyebrow">Быстрый расчёт</span>
+                <h2 style="font-family: var(--font-display); font-size: 1.6rem; margin-bottom: 0.5rem;">Оставить заявку кондитеру</h2>
+                <p style="font-size: 0.9rem; color: rgba(46,30,35,0.65); margin-bottom: 1.5rem;">Опишите желаемый вес, начинку или повод — свяжемся и поможем подобрать декор.</p>
+                
+                <form onsubmit="event.preventDefault(); alert('Спасибо! Кондитер свяжется с вами в течение 10 минут.'); this.reset();" style="display: flex; flex-direction: column; gap: 1rem;">
+                    <div>
+                        <label style="font-size: 0.85rem; font-weight: 600;">Ваше имя</label>
+                        <input type="text" placeholder="Алина" required style="width: 100%; padding: 0.75rem; border: 1px solid rgba(46,30,35,0.15); border-radius: 10px; margin-top: 4px; font-family: inherit;">
+                    </div>
+                    <div>
+                        <label style="font-size: 0.85rem; font-weight: 600;">Телефон или ник в Telegram</label>
+                        <input type="text" placeholder="+7 (999) 000-00-00 или @username" required style="width: 100%; padding: 0.75rem; border: 1px solid rgba(46,30,35,0.15); border-radius: 10px; margin-top: 4px; font-family: inherit;">
+                    </div>
+                    <div>
+                        <label style="font-size: 0.85rem; font-weight: 600;">Пожелания к торту</label>
+                        <textarea rows="3" placeholder="Например: нужен бенто-торт на субботу с надписью «С днём рождения!»" required style="width: 100%; padding: 0.75rem; border: 1px solid rgba(46,30,35,0.15); border-radius: 10px; margin-top: 4px; font-family: inherit;"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">Отправить заявку</button>
+                </form>
+            </div>
+
+            <!-- Условия доставки и FAQ -->
+            <div style="display: flex; flex-direction: column; gap: 1rem;">
+                <div class="benefit-card">
+                    <h3>🚚 Тарифы на доставку</h3>
+                    <p style="margin-top: 0.5rem;">• Самовывоз из студии (ул. Ленина, 6) — <strong>бесплатно</strong>.<br>
+                    • Курьером в пределах центра города — <strong>350 ₽</strong> (бесплатно при заказе от 5 000 ₽).<br>
+                    • Отдалённые районы — <strong>500–650 ₽</strong> по тарифу Яндекс.Доставки.</p>
+                </div>
+                <div class="benefit-card">
+                    <h3>⏰ За сколько дней заказывать?</h3>
+                    <p style="margin-top: 0.5rem;">• <strong>Бенто-торты и капкейки:</strong> за 1 день (срочные заказы принимаем день в день до 14:00).<br>
+                    • <strong>Торты от 2 кг и ярусные:</strong> рекомендуем бронировать дату за 3–5 дней до праздника.</p>
+                </div>
+                <div class="benefit-card">
+                    <h3>💳 Оплата и предоплата</h3>
+                    <p style="margin-top: 0.5rem;">Для запуска заказа в работу вносится предоплата 50% после согласования эскиза. Остаток — при получении или после фотоотчёта.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- РЕКВИЗИТЫ -->
+    <section class="container section">
+        <div class="cta-block" style="background: var(--plum-soft); border: none;">
+            <h2 style="font-size: 1.5rem;">Реквизиты кондитерской</h2>
+            <p style="font-size: 0.85rem; max-width: 100%;">ИП Лаванда Кейк · ИНН 770412345678 · ОГРНИП 322774600012345<br>Юридический адрес: 123104, Новосибирск, ул. Ленина, 6, студия 3</p>
+        </div>
+    </section>
+
+    <!-- ФУТЕР -->
+    <footer style="background: var(--choco); color: #ede8f5; padding: 4rem 0 2rem; margin-top: 5rem; border-top: 1px solid rgba(255,255,255,0.08);">
+        <div class="container" style="display: grid; grid-template-columns: 2fr 1fr 1fr 1.2fr; gap: 2.5rem; padding-bottom: 3rem; border-bottom: 1px solid rgba(255,255,255,0.1);">
+            <div>
+                <a href="index.html" class="font-display" style="font-size: 1.6rem; font-weight: 700; color: #fff; text-decoration: none; display: inline-block; margin-bottom: 1rem;">Lavanda Cake</a>
+                <p style="color: #cbbdd9; font-size: 0.92rem; max-width: 320px; line-height: 1.6; margin-bottom: 1.2rem;">Авторская кондитерская бенто-тортов и десертов ручной работы. Превращаем ваши важные моменты в сладкие воспоминания.</p>
+                <div style="display: flex; gap: 0.6rem;">
+                    <a href="#" style="background: rgba(255,255,255,0.08); color: #fff; padding: 0.35rem 0.8rem; border-radius: 99px; font-size: 0.8rem; text-decoration: none; border: 1px solid rgba(255,255,255,0.15);">Telegram</a>
+                    <a href="#" style="background: rgba(255,255,255,0.08); color: #fff; padding: 0.35rem 0.8rem; border-radius: 99px; font-size: 0.8rem; text-decoration: none; border: 1px solid rgba(255,255,255,0.15);">VK</a>
+                    <a href="#" style="background: rgba(255,255,255,0.08); color: #fff; padding: 0.35rem 0.8rem; border-radius: 99px; font-size: 0.8rem; text-decoration: none; border: 1px solid rgba(255,255,255,0.15);">WhatsApp</a>
+                </div>
+            </div>
+            <div>
+                <h4 style="color: #fff; margin-bottom: 1.1rem; font-size: 1rem; font-weight: 600;">Навигация</h4>
+                <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.6rem;">
+                    <li><a href="catalog.html" style="color: #cbbdd9; text-decoration: none; font-size: 0.9rem;">Каталог десертов</a></li>
+                    <li><a href="bento-cakes.html" style="color: #cbbdd9; text-decoration: none; font-size: 0.9rem;">Бенто-торты</a></li>
+                    <li><a href="about.html" style="color: #cbbdd9; text-decoration: none; font-size: 0.9rem;">О нас</a></li>
+                    <li><a href="contacts.html" style="color: #cbbdd9; text-decoration: none; font-size: 0.9rem;">Контакты</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 style="color: #fff; margin-bottom: 1.1rem; font-size: 1rem; font-weight: 600;">Покупателям</h4>
+                <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.6rem;">
+                    <li><a href="profile.html" style="color: #cbbdd9; text-decoration: none; font-size: 0.9rem;">Личный кабинет</a></li>
+                    <li><a href="checkout.html" style="color: #cbbdd9; text-decoration: none; font-size: 0.9rem;">Оформление заказа</a></li>
+                    <li><a href="#" style="color: #cbbdd9; text-decoration: none; font-size: 0.9rem;">Условия доставки</a></li>
+                    <li><a href="#" style="color: #cbbdd9; text-decoration: none; font-size: 0.9rem;">Состав и аллергены</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 style="color: #fff; margin-bottom: 1.1rem; font-size: 1rem; font-weight: 600;">Контакты</h4>
+                <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.6rem; color: #cbbdd9; font-size: 0.9rem;">
+                    <li>📍 Новосибирск, ул. Ленина, 6</li>
+                    <li>🕒 Ежедневно с 10:00 до 20:00</li>
+                    <li>📞 <a href="tel:+79990000000" style="color: #fff; text-decoration: none; font-weight: 600;">+7 (999) 000-00-00</a></li>
+                    <li>✉️ <a href="mailto:hello@lavanda-cake.ru" style="color: #cbbdd9; text-decoration: none;">hello@lavanda-cake.ru</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="container" style="padding-top: 1.8rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; color: #9c8ca8; font-size: 0.85rem;">
+            <p>&copy; 2026 Lavanda Cake. Все права защищены.</p>
+            <div style="display: flex; gap: 1.5rem;">
+                <a href="#" style="color: #9c8ca8; text-decoration: none;">Политика конфиденциальности</a>
+                <a href="#" style="color: #9c8ca8; text-decoration: none;">Публичная оферта</a>
+            </div>
+        </div>
     </footer>
 </body>
 </html>

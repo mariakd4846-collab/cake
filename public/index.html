@@ -3,121 +3,166 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lavanda Cake — бенто-торты и торты на заказ</title>
+    <title>Lavanda Cake — Авторская кондитерская бенто-тортов и десертов</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
+    <script src="js/cart.js"></script>
 </head>
 <body>
 
-    <!-- ШАПКА САЙТА (Меню) -->
-    <header style="padding: 1.5rem 0; border-bottom: 1px solid rgba(46,30,35,0.1);">
-        <div class="container" style="display: flex; justify-content: space-between; align-items: center;">
-            <a href="index.html" class="font-display" style="font-size: 1.5rem; font-weight: 700; color: var(--choco);">Lavanda Cake</a>
-            <nav style="display: flex; gap: 1.5rem; font-weight: 600; font-size: 0.9rem;">
-                <a href="catalog.html">Каталог</a>
-                <a href="about.html">О нас</a>
-                <a href="contacts.html">Контакты</a>
+    <header style="padding: 1.25rem 0; background: linear-gradient(to right, var(--plum-soft), #fff); border-bottom: 1px solid rgba(135,116,179,0.15); position: sticky; top: 0; z-index: 100; backdrop-filter: blur(8px);">
+        <div class="container" style="display: flex; justify-content: space-between; align-items: center; gap: 2rem;">
+            <a href="index.html" class="font-display" style="font-size: 1.6rem; font-weight: 700; color: var(--choco); text-decoration: none;">Lavanda Cake</a>
+            <nav style="display: flex; gap: 2rem; font-weight: 600; font-size: 0.95rem; align-items: center;">
+                <a href="catalog.html" style="color: var(--choco);">Каталог</a>
+                <a href="bento-cakes.html" style="color: var(--choco);">Собрать бенто</a>
+                <a href="about.html" style="color: var(--choco);">О нас</a>
+                <a href="contacts.html" style="color: var(--choco);">Контакты</a>
             </nav>
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <a href="profile.html" style="color: var(--choco); font-weight: 600; font-size: 0.9rem; text-decoration: none;">👤 Кабинет</a>
+                <a href="checkout.html" class="btn btn-primary" style="padding: 0.5rem 1rem; font-size: 0.85rem;">🛒 Корзина</a>
+            </div>
         </div>
     </header>
 
-    <!-- HERO -->
-    <section class="hero">
-        <div class="hero-bg-circle"></div>
-        <div class="container hero-content">
-            <div class="animate-float-up">
-                <span class="hero-badge">✨ Бенто-торты от 1 990 ₽</span>
-                <h1 class="hero-title">Торт, который<br>говорят <span class="text-plum">за вас</span></h1>
-                <p class="hero-text">Маленькие бенто-торты с надписью, большие торты на заказ и наборы десертов. Соберём под ваш повод, палитру и текст — и привезём к нужному часу.</p>
-                <div class="hero-actions">
-                    <a href="catalog.html" class="btn btn-primary">Смотреть каталог →</a>
-                    <a href="catalog.html" class="btn btn-outline">Собрать бенто-торт</a>
-                </div>
-                <div class="hero-stats">
-                    <div><p class="hero-stat-value">8 лет</p><p class="hero-stat-label">печём с 2018 года</p></div>
-                    <div><p class="hero-stat-value">4 200+</p><p class="hero-stat-label">сделанных тортов</p></div>
-                    <div><p class="hero-stat-value">4.9</p><p class="hero-stat-label">средний рейтинг</p></div>
+    <main>
+        <!-- HERO -->
+        <section class="container section" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 3rem; align-items: center;">
+            <div>
+                <span class="eyebrow">Авторская кондитерская</span>
+                <h1 class="section-title" style="font-size: 2.85rem; line-height: 1.15; margin: 0.5rem 0 1rem;">Нежные бенто-торты с горной лавандой и ягодами</h1>
+                <p style="font-size: 1.05rem; color: rgba(46,30,35,0.75); line-height: 1.65; margin-bottom: 1.75rem;">
+                    Готовим из натурального сливочного сыра, бельгийского шоколада и свежих ягод. Выберите готовый десерт или соберите собственный бенто-торт с индивидуальной надписью.
+                </p>
+                <div style="display: flex; flex-wrap: wrap; gap: 1rem;">
+                    <a href="catalog.html" class="btn btn-primary">Смотреть каталог</a>
+                    <a href="bento-cakes.html" class="btn btn-outline">Собрать свой бенто →</a>
                 </div>
             </div>
-            <div class="hero-image-wrapper">
-                <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&q=80&w=800" alt="Бенто-торт с цветами">
+            <div>
+                <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&q=80&w=900" alt="Бенто-торт Lavanda Cake" style="width: 100%; border-radius: 1.75rem; max-height: 440px; object-fit: cover; box-shadow: 0 24px 48px -22px rgba(46,30,35,0.32);">
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Преимущества, Категории, Хиты, Бенто, Отзывы, CTA -->
-    <!-- (Здесь я оставил весь контент, который был в предыдущем сообщении, только поменял ссылки на catalog.html) -->
-    <section class="container section">
-        <div class="section-heading">
-            <span class="eyebrow">Почему нас выбирают</span>
-            <h2 class="section-title">Пекарня, которой доверяют праздник</h2>
-            <p class="section-subtitle">Работаем как маленькая студия: лично обсуждаем макет, присылаем фото до отправки и отвечаем в течение 10 минут.</p>
-        </div>
-        <div class="grid grid-3">
-            <div class="benefit-card"><div class="benefit-icon">✨</div><h3>Всё вручную</h3><p>Каждый торт собираем под заказ: никаких заготовок и заморозки.</p></div>
-            <div class="benefit-card"><div class="benefit-icon">🍃</div><h3>Чистый состав</h3><p>Сливки 33%, бельгийский шоколад, сезонные ягоды, без маргарина.</p></div>
-            <div class="benefit-card"><div class="benefit-icon">🚚</div><h3>Доставка в интервал</h3><p>Привозим к точному часу, бесплатно по центру от 5 000 ₽.</p></div>
-            <div class="benefit-card"><div class="benefit-icon">⏱</div><h3>Бенто за 12 часов</h3><p>Срочные бенто-торты делаем в день обращения до 14:00.</p></div>
-            <div class="benefit-card"><div class="benefit-icon">✅</div><h3>Фото до отправки</h3><p>Присылаем фото торта перед доставкой — правки принимаем сразу.</p></div>
-            <div class="benefit-card"><div class="benefit-icon">📞</div><h3>Кондитер на связи</h3><p>Поможем с выбором вкуса, веса и текста надписи в чате.</p></div>
-        </div>
-    </section>
-
-    <section class="section bg-cream">
-        <div class="container">
-            <div class="section-heading left" style="display: flex; justify-content: space-between; align-items: flex-end;">
+        <!-- ХИТЫ НЕДЕЛИ ИЗ БАЗЫ -->
+        <section class="container section">
+            <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.75rem;">
                 <div>
-                    <span class="eyebrow">Каталог</span>
-                    <h2 class="section-title">Выберите свой формат</h2>
-                    <p class="section-subtitle">От бенто-торта на одного до трёхъярусного свадебного — у всех одинаковый состав: без консервантов и лишнего сахара.</p>
+                    <span class="eyebrow">Выбор гостей</span>
+                    <h2 class="section-title" style="margin: 0.25rem 0 0;">Хиты недели</h2>
                 </div>
-                <a href="catalog.html" style="font-weight:700; color: var(--plum); font-size: 0.9rem; display: none;" class="hide-mobile">Весь каталог →</a>
+                <a href="catalog.html" class="btn btn-outline">Весь каталог →</a>
             </div>
-            <div class="grid grid-4">
-                <a href="catalog.html" class="category-card">
-                    <img src="https://images.unsplash.com/photo-1621303837174-89787a7d4729?auto=format&fit=crop&q=80&w=400" alt="Бенто-торты">
-                    <div class="category-card-overlay"></div>
-                    <div class="category-card-content"><h3>Бенто-торты</h3><p>Маленькие торты с надписью</p></div>
-                </a>
-                <a href="catalog.html" class="category-card">
-                    <img src="https://images.unsplash.com/photo-1535141192574-5d4897c12636?auto=format&fit=crop&q=80&w=400" alt="Торты на заказ">
-                    <div class="category-card-overlay"></div>
-                    <div class="category-card-content"><h3>На заказ</h3><p>Любой дизайн и вес</p></div>
-                </a>
-                <a href="catalog.html" class="category-card">
-                    <img src="https://images.unsplash.com/photo-1550617931-e17a7b70dce2?auto=format&fit=crop&q=80&w=400" alt="Капкейки">
-                    <div class="category-card-overlay"></div>
-                    <div class="category-card-content"><h3>Капкейки</h3><p>Наборы для праздника</p></div>
-                </a>
-                <a href="catalog.html" class="category-card">
-                    <img src="https://images.unsplash.com/photo-1569864358642-9d1684040f43?auto=format&fit=crop&q=80&w=400" alt="Макаронс">
-                    <div class="category-card-overlay"></div>
-                    <div class="category-card-content"><h3>Макаронс</h3><p>Французские пирожные</p></div>
-                </a>
+
+            <div class="grid grid-3" id="weekly-hits-grid">
+                <p style="grid-column: 1 / -1; color: rgba(46,30,35,0.6);">Загружаем хиты недели...</p>
+            </div>
+        </section>
+
+        <!-- БАННЕР КОНСТРУКТОРА -->
+        <section class="container section">
+            <div class="benefit-card" style="padding: 2.5rem; background: linear-gradient(120deg, var(--plum-soft), #fff); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.5rem;">
+                <div style="max-width: 560px;">
+                    <span class="eyebrow">Конструктор торта</span>
+                    <h2 class="section-title" style="font-size: 1.85rem; margin: 0.35rem 0 0.65rem;">Нужен торт с вашей надписью и референсом?</h2>
+                    <p style="color: rgba(46,30,35,0.75); margin: 0;">Укажите нужный вес, выберите начинку, цвет крема, декор и прикрепите картинку-пример — стоимость рассчитается автоматически.</p>
+                </div>
+                <a href="bento-cakes.html" class="btn btn-primary" style="padding: 0.85rem 1.5rem;">Открыть конструктор</a>
+            </div>
+        </section>
+    </main>
+
+    <footer style="background: var(--choco); color: #ede8f5; padding: 4rem 0 2rem; margin-top: 5rem; border-top: 1px solid rgba(255,255,255,0.08);">
+        <div class="container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2.5rem; padding-bottom: 3rem; border-bottom: 1px solid rgba(255,255,255,0.1);">
+            <div>
+                <a href="index.html" class="font-display" style="font-size: 1.6rem; font-weight: 700; color: #fff; text-decoration: none; display: inline-block; margin-bottom: 0.8rem;">Lavanda Cake</a>
+                <p style="color: #cbbdd9; font-size: 0.9rem; line-height: 1.6;">Авторская кондитерская бенто-тортов и десертов ручной работы.</p>
+            </div>
+            <div>
+                <h4 style="color: #fff; margin-bottom: 0.9rem; font-size: 1rem;">Навигация</h4>
+                <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.55rem;">
+                    <li><a href="catalog.html" style="color: #cbbdd9; text-decoration: none; font-size: 0.9rem;">Каталог десертов</a></li>
+                    <li><a href="bento-cakes.html" style="color: #cbbdd9; text-decoration: none; font-size: 0.9rem;">Собрать бенто</a></li>
+                    <li><a href="about.html" style="color: #cbbdd9; text-decoration: none; font-size: 0.9rem;">О нас</a></li>
+                    <li><a href="contacts.html" style="color: #cbbdd9; text-decoration: none; font-size: 0.9rem;">Контакты</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 style="color: #fff; margin-bottom: 0.9rem; font-size: 1rem;">Сладкая рассылка</h4>
+                <p style="color: #cbbdd9; font-size: 0.86rem; margin-bottom: 0.75rem;">Сезонные вкусы и секретные промокоды для подписчиков.</p>
+                <form id="footer-subscribe-form" style="display: flex; gap: 0.5rem;">
+                    <input type="email" id="sub-email" required placeholder="Ваш email" style="flex: 1; padding: 0.6rem 0.85rem; border-radius: 10px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.08); color: #fff; font-family: inherit;">
+                    <button type="submit" class="btn btn-primary" style="padding: 0.6rem 1rem;">ОК</button>
+                </form>
+                <p id="sub-feedback" style="font-size: 0.82rem; color: #cbbdd9; margin-top: 0.45rem;"></p>
             </div>
         </div>
-    </section>
-
-    <!-- CTA -->
-    <section class="container section">
-        <div class="cta-block">
-            <h2>Не нашли нужный торт? Сделаем по вашему макету</h2>
-            <p>Пришлите референс в мессенджер — за 15 минут оценим стоимость, вес и сроки. Минимальный заказ — 1 500 ₽.</p>
-            <div class="cta-actions">
-                <a href="tel:+79990000000" class="btn btn-primary">📞 +7 (999) 000-00-00</a>
-                <a href="contacts.html" class="btn btn-outline" style="border-color: rgba(46,30,35,0.2); color: var(--choco);">Написать нам</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- ПОДВАЛ (FOOTER) -->
-    <footer style="padding: 2rem 0; text-align: center; border-top: 1px solid rgba(46,30,35,0.1); color: rgba(46,30,35,0.5); font-size: 0.85rem;">
-        <div class="container">
+        <div class="container" style="padding-top: 1.6rem; text-align: center; color: #9c8ca8; font-size: 0.85rem;">
             <p>&copy; 2026 Lavanda Cake. Все права защищены.</p>
         </div>
     </footer>
 
+    <script>
+        async function loadWeeklyHits() {
+            const grid = document.getElementById('weekly-hits-grid');
+            if (!grid) return;
+            try {
+                const res = await fetch('/api/products');
+                const products = await res.json();
+                if (!res.ok || !Array.isArray(products) || products.length === 0) {
+                    grid.innerHTML = '<p style="grid-column: 1 / -1; color: rgba(46,30,35,0.6);">Витрина скоро обновится.</p>';
+                    return;
+                }
+                const hits = products.slice(0, 3);
+                grid.innerHTML = hits.map((p) => {
+                    const desc = (p.description || '').slice(0, 65);
+                    const img = p.image_url || 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&q=80&w=600';
+                    return `
+                        <article class="product-card" style="display: flex; flex-direction: column; justify-content: space-between; background: #fff; border-radius: 1.25rem; overflow: hidden; box-shadow: 0 12px 28px -18px rgba(46,30,35,0.22);">
+                            <a href="product.html?id=${p.id}" style="text-decoration: none; color: inherit; display: block;">
+                                <img src="${img}" class="product-image" alt="${p.name}" style="width: 100%; height: 220px; object-fit: cover;">
+                                <div style="padding: 1.15rem 1.25rem 0.5rem;">
+                                    <span style="font-size: 0.7rem; font-weight: 700; color: var(--plum); text-transform: uppercase;">${p.category || 'Хит недели'}</span>
+                                    <h3 class="product-title" style="margin: 0.3rem 0 0.4rem;">${p.name}</h3>
+                                    <p style="font-size: 0.85rem; color: rgba(46,30,35,0.68); margin: 0;">${desc}${desc.length >= 65 ? '...' : ''}</p>
+                                </div>
+                            </a>
+                            <div style="padding: 0.75rem 1.25rem 1.25rem; display: flex; justify-content: space-between; align-items: center;">
+                                <span style="font-size: 1.15rem; font-weight: 700; color: var(--choco);">${Number(p.price).toLocaleString('ru-RU')} ₽</span>
+                                <button type="button" class="btn btn-primary" style="padding: 0.45rem 0.9rem; font-size: 0.82rem;" onclick='addToCart(${JSON.stringify({ id: p.id, name: p.name, price: Number(p.price), weight: p.weight || "", image_url: img })})'>+ В корзину</button>
+                            </div>
+                        </article>
+                    `;
+                }).join('');
+            } catch {
+                grid.innerHTML = '<p style="grid-column: 1 / -1; color: #c53030;">Не удалось загрузить хиты недели.</p>';
+            }
+        }
+
+        document.getElementById('footer-subscribe-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const feedback = document.getElementById('sub-feedback');
+            const emailInput = document.getElementById('sub-email');
+            try {
+                const res = await fetch('/api/subscribe', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email: emailInput.value.trim() })
+                });
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.error || 'Ошибка подписки');
+                feedback.textContent = data.message;
+                emailInput.value = '';
+                showToast('Вы подписались на рассылку Lavanda Cake');
+            } catch (err) {
+                feedback.textContent = err.message;
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', loadWeeklyHits);
+    </script>
 </body>
 </html>

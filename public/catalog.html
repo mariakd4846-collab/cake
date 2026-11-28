@@ -3,96 +3,162 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Каталог — Lavanda Cake</title>
+    <title>Каталог десертов — Lavanda Cake</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
+    <script src="js/cart.js"></script>
 </head>
 <body>
 
-    <!-- ШАПКА -->
-    <header style="padding: 1.5rem 0; border-bottom: 1px solid rgba(46,30,35,0.1);">
-        <div class="container" style="display: flex; justify-content: space-between; align-items: center;">
-            <a href="index.html" class="font-display" style="font-size: 1.5rem; font-weight: 700; color: var(--choco);">Lavanda Cake</a>
-            <nav style="display: flex; gap: 1.5rem; font-weight: 600; font-size: 0.9rem;">
-                <a href="catalog.html" class="text-plum">Каталог</a>
-                <a href="bento-cakes.html">Бенто</a>
-                <a href="about.html">О нас</a>
-                <a href="contacts.html">Контакты</a>
+    <header style="padding: 1.25rem 0; background: linear-gradient(to right, var(--plum-soft), #fff); border-bottom: 1px solid rgba(135,116,179,0.15); position: sticky; top: 0; z-index: 100; backdrop-filter: blur(8px);">
+        <div class="container" style="display: flex; justify-content: space-between; align-items: center; gap: 2rem;">
+            <a href="index.html" class="font-display" style="font-size: 1.6rem; font-weight: 700; color: var(--choco); text-decoration: none;">Lavanda Cake</a>
+            <nav style="display: flex; gap: 2rem; font-weight: 600; font-size: 0.95rem; align-items: center;">
+                <a href="catalog.html" style="color: var(--plum);">Каталог</a>
+                <a href="bento-cakes.html" style="color: var(--choco);">Собрать бенто</a>
+                <a href="about.html" style="color: var(--choco);">О нас</a>
+                <a href="contacts.html" style="color: var(--choco);">Контакты</a>
             </nav>
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <a href="profile.html" style="color: var(--choco); font-weight: 600; font-size: 0.9rem; text-decoration: none;">👤 Кабинет</a>
+                <a href="checkout.html" class="btn btn-primary" style="padding: 0.5rem 1rem; font-size: 0.85rem;">🛒 Корзина</a>
+            </div>
         </div>
     </header>
 
-    <!-- КАТАЛОГ -->
-    <section class="container section">
+    <main class="container section">
         <div class="section-heading left">
-            <span class="eyebrow">Каталог</span>
-            <h1 class="section-title">Все десерты</h1>
-            <p class="section-subtitle">Выберите готовый торт или соберите свой в конструкторе.</p>
+            <span class="eyebrow">Витрина кондитерской</span>
+            <h1 class="section-title">Каталог десертов</h1>
+            <p class="section-subtitle">Фильтруйте по категории, ищите по начинке или добавляйте десерты в корзину в один клик.</p>
         </div>
-        
-        <div class="grid grid-3" style="margin-top: 2rem;">
-            <!-- Карточка 1 -->
-            <div class="product-card">
-                <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&q=80&w=400" class="product-image" alt="Торт">
-                <div class="product-info">
-                    <h3 class="product-title">Бенто «Лаванда»</h3>
-                    <p class="product-desc">Лавандовый крем, ванильный бисквит</p>
-                    <p class="product-price">2 190 ₽</p>
-                </div>
-            </div>
-            <!-- Карточка 2 -->
-            <div class="product-card">
-                <img src="https://images.unsplash.com/photo-1535141192574-5d4897c12636?auto=format&fit=crop&q=80&w=400" class="product-image" alt="Торт">
-                <div class="product-info">
-                    <h3 class="product-title">Бенто «Фисташка»</h3>
-                    <p class="product-desc">Фисташковый крем, малина</p>
-                    <p class="product-price">2 400 ₽</p>
-                </div>
-            </div>
-            <!-- Карточка 3 -->
-            <div class="product-card">
-                <img src="https://images.unsplash.com/photo-1550617931-e17a7b70dce2?auto=format&fit=crop&q=80&w=400" class="product-image" alt="Торт">
-                <div class="product-info">
-                    <h3 class="product-title">Набор капкейков</h3>
-                    <p class="product-desc">6 шт, ассорти вкусов</p>
-                    <p class="product-price">1 800 ₽</p>
-                </div>
-            </div>
-            <!-- Карточка 4 -->
-            <div class="product-card">
-                <img src="https://images.unsplash.com/photo-1569864358642-9d1684040f43?auto=format&fit=crop&q=80&w=400" class="product-image" alt="Торт">
-                <div class="product-info">
-                    <h3 class="product-title">Макаронс</h3>
-                    <p class="product-desc">12 шт, миндальная мука</p>
-                    <p class="product-price">1 200 ₽</p>
-                </div>
-            </div>
-             <!-- Карточка 5 -->
-             <div class="product-card">
-                <img src="https://images.unsplash.com/photo-1621303837174-89787a7d4729?auto=format&fit=crop&q=80&w=400" class="product-image" alt="Торт">
-                <div class="product-info">
-                    <h3 class="product-title">Бенто «Шоколад»</h3>
-                    <p class="product-desc">Бельгийский шоколад, вишня</p>
-                    <p class="product-price">2 600 ₽</p>
-                </div>
-            </div>
-            <!-- Карточка 6 -->
-            <div class="product-card">
-                <img src="https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?auto=format&fit=crop&q=80&w=400" class="product-image" alt="Торт">
-                <div class="product-info">
-                    <h3 class="product-title">Торт на заказ</h3>
-                    <p class="product-desc">Любой дизайн и вес</p>
-                    <p class="product-price">от 3 500 ₽</p>
-                </div>
-            </div>
-        </div>
-    </section>
 
-    <!-- ПОДВАЛ -->
-    <footer style="padding: 2rem 0; text-align: center; border-top: 1px solid rgba(46,30,35,0.1); color: rgba(46,30,35,0.5); font-size: 0.85rem;">
-        <div class="container"><p>&copy; 2026 Lavanda Cake.</p></div>
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; margin: 1.5rem 0 1rem;">
+            <div id="category-filters" style="display: flex; flex-wrap: wrap; gap: 0.5rem;"></div>
+            <input type="search" id="catalog-search" placeholder="Поиск: лаванда, фисташка, вишня..." style="min-width: 240px; padding: 0.65rem 1rem; border-radius: 999px; border: 1px solid rgba(46,30,35,0.18); background: #fff; font-family: inherit; font-size: 0.9rem;">
+        </div>
+
+        <div id="catalog-status" style="margin-bottom: 1rem; font-size: 0.85rem; color: rgba(46,30,35,0.65);">Загружаем витрину десертов...</div>
+
+        <div class="grid grid-3" id="catalog-grid"></div>
+    </main>
+
+    <footer style="background: var(--choco); color: #ede8f5; padding: 4rem 0 2rem; margin-top: 5rem; border-top: 1px solid rgba(255,255,255,0.08);">
+        <div class="container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2.5rem; padding-bottom: 3rem; border-bottom: 1px solid rgba(255,255,255,0.1);">
+            <div>
+                <a href="index.html" class="font-display" style="font-size: 1.6rem; font-weight: 700; color: #fff; text-decoration: none; display: inline-block; margin-bottom: 0.8rem;">Lavanda Cake</a>
+                <p style="color: #cbbdd9; font-size: 0.9rem; line-height: 1.6;">Авторские бенто-торты, капкейки, макаронс и десерты ручной работы.</p>
+            </div>
+            <div>
+                <h4 style="color: #fff; margin-bottom: 0.9rem; font-size: 1rem;">Навигация</h4>
+                <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.55rem;">
+                    <li><a href="catalog.html" style="color: #cbbdd9; text-decoration: none; font-size: 0.9rem;">Каталог десертов</a></li>
+                    <li><a href="bento-cakes.html" style="color: #cbbdd9; text-decoration: none; font-size: 0.9rem;">Бенто-торты</a></li>
+                    <li><a href="about.html" style="color: #cbbdd9; text-decoration: none; font-size: 0.9rem;">О нас</a></li>
+                    <li><a href="contacts.html" style="color: #cbbdd9; text-decoration: none; font-size: 0.9rem;">Контакты</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 style="color: #fff; margin-bottom: 0.9rem; font-size: 1rem;">Аккаунт и заказы</h4>
+                <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.55rem;">
+                    <li><a href="profile.html" style="color: #cbbdd9; text-decoration: none; font-size: 0.9rem;">Личный кабинет</a></li>
+                    <li><a href="checkout.html" style="color: #cbbdd9; text-decoration: none; font-size: 0.9rem;">Корзина и заказ</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="container" style="padding-top: 1.6rem; text-align: center; color: #9c8ca8; font-size: 0.85rem;">
+            <p>&copy; 2026 Lavanda Cake. Все права защищены.</p>
+        </div>
     </footer>
+
+    <script>
+        let allProducts = [];
+        let activeCategory = 'all';
+
+        function buildCategoryPills(products) {
+            const container = document.getElementById('category-filters');
+            const categories = ['all', ...new Set(products.map((p) => p.category).filter(Boolean))];
+            container.innerHTML = categories.map((cat) => {
+                const isActive = cat === activeCategory;
+                const label = cat === 'all' ? 'Все десерты' : cat;
+                return `<button type="button" class="btn ${isActive ? 'btn-primary' : 'btn-outline'}" style="padding: 0.45rem 1rem; font-size: 0.82rem;" onclick="selectCategory('${cat.replace(/'/g, "\\'")}')">${label}</button>`;
+            }).join('');
+        }
+
+        function selectCategory(cat) {
+            activeCategory = cat;
+            buildCategoryPills(allProducts);
+            renderFilteredProducts();
+        }
+
+        function renderFilteredProducts() {
+            const grid = document.getElementById('catalog-grid');
+            const statusEl = document.getElementById('catalog-status');
+            const q = (document.getElementById('catalog-search')?.value || '').trim().toLowerCase();
+
+            const filtered = allProducts.filter((p) => {
+                const matchCat = activeCategory === 'all' || p.category === activeCategory;
+                const matchText = !q ||
+                    (p.name || '').toLowerCase().includes(q) ||
+                    (p.description || '').toLowerCase().includes(q) ||
+                    (p.filling || '').toLowerCase().includes(q);
+                return matchCat && matchText;
+            });
+
+            if (statusEl) {
+                statusEl.textContent = `Найдено позиций: ${filtered.length} из ${allProducts.length}`;
+            }
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '<p style="grid-column: 1 / -1; color: rgba(46,30,35,0.65);">По вашему запросу ничего не найдено.</p>';
+                return;
+            }
+
+            grid.innerHTML = filtered.map((p) => {
+                const desc = (p.description || '').slice(0, 68);
+                const img = p.image_url || 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&q=80&w=600';
+                const kcalBadge = p.calories ? `<span style="font-size: 0.75rem; color: rgba(46,30,35,0.6);">🔥 ${p.calories} ккал</span>` : '';
+                return `
+                    <article class="product-card" style="display: flex; flex-direction: column; justify-content: space-between; background: #fff; border-radius: 1.25rem; overflow: hidden; box-shadow: 0 12px 28px -18px rgba(46,30,35,0.22);">
+                        <a href="product.html?id=${p.id}" style="text-decoration: none; color: inherit; display: block;">
+                            <img src="${img}" class="product-image" alt="${p.name}" style="width: 100%; height: 210px; object-fit: cover;">
+                            <div style="padding: 1.15rem 1.25rem 0.5rem;">
+                                <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;">
+                                    <span style="font-size: 0.7rem; font-weight: 700; color: var(--plum); text-transform: uppercase;">${p.category || 'Десерт'}</span>
+                                    ${kcalBadge}
+                                </div>
+                                <h3 class="product-title" style="margin: 0.3rem 0 0.4rem;">${p.name}</h3>
+                                <p style="font-size: 0.85rem; color: rgba(46,30,35,0.68); margin: 0;">${desc}${desc.length >= 68 ? '...' : ''}</p>
+                            </div>
+                        </a>
+                        <div style="padding: 0.75rem 1.25rem 1.25rem; display: flex; justify-content: space-between; align-items: center; gap: 0.75rem;">
+                            <span style="font-size: 1.15rem; font-weight: 700; color: var(--choco);">${Number(p.price).toLocaleString('ru-RU')} ₽</span>
+                            <button type="button" class="btn btn-primary" style="padding: 0.45rem 0.9rem; font-size: 0.82rem;" onclick='addToCart(${JSON.stringify({ id: p.id, name: p.name, price: Number(p.price), weight: p.weight || "", image_url: img })})'>+ В корзину</button>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        async function initCatalog() {
+            const statusEl = document.getElementById('catalog-status');
+            try {
+                const res = await fetch('/api/products');
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.error || ('HTTP ' + res.status));
+                allProducts = Array.isArray(data) ? data : [];
+                buildCategoryPills(allProducts);
+                renderFilteredProducts();
+            } catch (err) {
+                console.error(err);
+                if (statusEl) statusEl.textContent = 'Ошибка загрузки каталога: ' + err.message;
+            }
+        }
+
+        document.getElementById('catalog-search').addEventListener('input', renderFilteredProducts);
+        document.addEventListener('DOMContentLoaded', initCatalog);
+    </script>
 </body>
 </html>
