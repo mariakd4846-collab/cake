@@ -19,7 +19,7 @@
 }
 
 body {
-    background-color: #ffffff;
+    background-color: var(--cream);
     color: var(--choco);
     font-family: var(--font-sans);
     line-height: 1.5;

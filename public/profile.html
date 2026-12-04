@@ -45,34 +45,42 @@
             <div class="benefit-card" style="padding: 1.75rem;">
                 <form id="login-form" style="display: flex; flex-direction: column; gap: 1rem;">
                     <div>
-                        <label style="font-size: 0.85rem; font-weight: 600;">Email</label>
+                        <label for="login-email" style="font-size: 0.85rem; font-weight: 600;">Email</label>
                         <input type="email" id="login-email" required placeholder="you@example.com" style="width: 100%; padding: 0.75rem; border: 1px solid rgba(46,30,35,0.15); border-radius: 10px; margin-top: 4px; font-family: inherit;">
                     </div>
                     <div>
-                        <label style="font-size: 0.85rem; font-weight: 600;">Пароль</label>
+                        <label for="login-password" style="font-size: 0.85rem; font-weight: 600;">Пароль</label>
                         <input type="password" id="login-password" required placeholder="••••••••" style="width: 100%; padding: 0.75rem; border: 1px solid rgba(46,30,35,0.15); border-radius: 10px; margin-top: 4px; font-family: inherit;">
                     </div>
-                    <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">Войти</button>
+                    <button type="submit" id="login-submit-btn" class="btn btn-primary" style="width: 100%; justify-content: center;">Войти</button>
                 </form>
 
                 <form id="register-form" style="display: none; flex-direction: column; gap: 1rem;">
                     <div>
-                        <label style="font-size: 0.85rem; font-weight: 600;">Имя</label>
+                        <label for="reg-name" style="font-size: 0.85rem; font-weight: 600;">Имя</label>
                         <input type="text" id="reg-name" required placeholder="Алина" style="width: 100%; padding: 0.75rem; border: 1px solid rgba(46,30,35,0.15); border-radius: 10px; margin-top: 4px; font-family: inherit;">
                     </div>
                     <div>
-                        <label style="font-size: 0.85rem; font-weight: 600;">Email</label>
+                        <label for="reg-email" style="font-size: 0.85rem; font-weight: 600;">Email</label>
                         <input type="email" id="reg-email" required placeholder="you@example.com" style="width: 100%; padding: 0.75rem; border: 1px solid rgba(46,30,35,0.15); border-radius: 10px; margin-top: 4px; font-family: inherit;">
                     </div>
                     <div>
-                        <label style="font-size: 0.85rem; font-weight: 600;">Телефон</label>
+                        <label for="reg-phone" style="font-size: 0.85rem; font-weight: 600;">Телефон</label>
                         <input type="tel" id="reg-phone" placeholder="+7 (999) 000-00-00" style="width: 100%; padding: 0.75rem; border: 1px solid rgba(46,30,35,0.15); border-radius: 10px; margin-top: 4px; font-family: inherit;">
                     </div>
                     <div>
-                        <label style="font-size: 0.85rem; font-weight: 600;">Пароль (минимум 4 символа)</label>
+                        <label for="reg-address" style="font-size: 0.85rem; font-weight: 600;">Адрес доставки по умолчанию</label>
+                        <input type="text" id="reg-address" placeholder="Город, улица, дом, квартира" style="width: 100%; padding: 0.75rem; border: 1px solid rgba(46,30,35,0.15); border-radius: 10px; margin-top: 4px; font-family: inherit;">
+                    </div>
+                    <div>
+                        <label for="reg-password" style="font-size: 0.85rem; font-weight: 600;">Пароль (минимум 4 символа)</label>
                         <input type="password" id="reg-password" required minlength="4" placeholder="••••••••" style="width: 100%; padding: 0.75rem; border: 1px solid rgba(46,30,35,0.15); border-radius: 10px; margin-top: 4px; font-family: inherit;">
                     </div>
-                    <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">Создать аккаунт</button>
+                    <div>
+                        <label for="reg-password-confirm" style="font-size: 0.85rem; font-weight: 600;">Повторите пароль</label>
+                        <input type="password" id="reg-password-confirm" required minlength="4" placeholder="••••••••" style="width: 100%; padding: 0.75rem; border: 1px solid rgba(46,30,35,0.15); border-radius: 10px; margin-top: 4px; font-family: inherit;">
+                    </div>
+                    <button type="submit" id="reg-submit-btn" class="btn btn-primary" style="width: 100%; justify-content: center;">Создать аккаунт</button>
                 </form>
 
                 <p id="auth-message" style="margin-top: 1rem; font-size: 0.9rem; font-weight: 600; text-align: center; color: #c53030;"></p>
@@ -93,22 +101,35 @@
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; align-items: start;">
                 <!-- Настройки аккаунта -->
                 <div class="benefit-card" style="padding: 1.75rem;">
-                    <h2 style="font-family: var(--font-display); font-size: 1.4rem; margin-bottom: 1rem;">Настройки аккаунта</h2>
+                    <h2 style="font-family: var(--font-display); font-size: 1.4rem; margin-bottom: 1rem;">Редактирование профиля</h2>
                     <form id="settings-form" style="display: flex; flex-direction: column; gap: 1rem;">
                         <div>
-                            <label style="font-size: 0.85rem; font-weight: 600;">Имя</label>
+                            <label for="set-name" style="font-size: 0.85rem; font-weight: 600;">Имя</label>
                             <input type="text" id="set-name" required style="width: 100%; padding: 0.75rem; border: 1px solid rgba(46,30,35,0.15); border-radius: 10px; margin-top: 4px; font-family: inherit;">
                         </div>
                         <div>
-                            <label style="font-size: 0.85rem; font-weight: 600;">Телефон</label>
-                            <input type="tel" id="set-phone" style="width: 100%; padding: 0.75rem; border: 1px solid rgba(46,30,35,0.15); border-radius: 10px; margin-top: 4px; font-family: inherit;">
+                            <label for="set-phone" style="font-size: 0.85rem; font-weight: 600;">Телефон</label>
+                            <input type="tel" id="set-phone" placeholder="+7 (999) 000-00-00" style="width: 100%; padding: 0.75rem; border: 1px solid rgba(46,30,35,0.15); border-radius: 10px; margin-top: 4px; font-family: inherit;">
                         </div>
                         <div>
-                            <label style="font-size: 0.85rem; font-weight: 600;">Адрес доставки по умолчанию</label>
+                            <label for="set-address" style="font-size: 0.85rem; font-weight: 600;">Адрес доставки по умолчанию</label>
                             <input type="text" id="set-address" placeholder="Город, улица, дом, квартира" style="width: 100%; padding: 0.75rem; border: 1px solid rgba(46,30,35,0.15); border-radius: 10px; margin-top: 4px; font-family: inherit;">
                         </div>
-                        <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">Сохранить настройки</button>
-                        <p id="settings-message" style="font-size: 0.9rem; font-weight: 600; text-align: center; color: var(--plum);"></p>
+
+                        <div style="border-top: 1px dashed rgba(46,30,35,0.14); padding-top: 0.85rem; margin-top: 0.25rem; display: flex; flex-direction: column; gap: 0.75rem;">
+                            <p style="font-size: 0.82rem; font-weight: 700; color: rgba(46,30,35,0.75); margin: 0;">Смена пароля (необязательно)</p>
+                            <div>
+                                <label for="set-current-password" style="font-size: 0.82rem; font-weight: 600;">Текущий пароль</label>
+                                <input type="password" id="set-current-password" placeholder="Введите текущий пароль" style="width: 100%; padding: 0.7rem; border: 1px solid rgba(46,30,35,0.15); border-radius: 10px; margin-top: 4px; font-family: inherit;">
+                            </div>
+                            <div>
+                                <label for="set-new-password" style="font-size: 0.82rem; font-weight: 600;">Новый пароль (мин. 4 символа)</label>
+                                <input type="password" id="set-new-password" minlength="4" placeholder="Оставьте пустым, если менять не нужно" style="width: 100%; padding: 0.7rem; border: 1px solid rgba(46,30,35,0.15); border-radius: 10px; margin-top: 4px; font-family: inherit;">
+                            </div>
+                        </div>
+
+                        <button type="submit" id="save-settings-btn" class="btn btn-primary" style="width: 100%; justify-content: center;">Сохранить настройки</button>
+                        <p id="settings-message" style="font-size: 0.9rem; font-weight: 600; text-align: center; color: var(--plum); margin: 0;"></p>
                     </form>
                 </div>
 
@@ -121,7 +142,7 @@
                 </div>
             </div>
 
-            <!-- ПАНЕЛЬ АДМИНИСТРАТОРА (видна только при входе под ADMIN_EMAIL) -->
+            <!-- ПАНЕЛЬ АДМИНИСТРАТОРА -->
             <div id="admin-panel" style="display: none; margin-top: 3rem; padding-top: 2rem; border-top: 2px dashed rgba(135,116,179,0.35);">
                 <div style="margin-bottom: 1.5rem;">
                     <span class="eyebrow">Режим кондитера / администратора</span>
@@ -171,14 +192,43 @@
             document.getElementById('auth-message').textContent = '';
         }
 
+        function setAuthMessage(text, isError = true) {
+            const el = document.getElementById('auth-message');
+            el.style.color = isError ? '#c53030' : 'var(--plum)';
+            el.textContent = text;
+        }
+
+        function setSettingsMessage(text, isError = false) {
+            const el = document.getElementById('settings-message');
+            el.style.color = isError ? '#c53030' : 'var(--plum)';
+            el.textContent = text;
+        }
+
         function handleLogout() {
             clearAuthSession();
+            if (typeof updateHeaderProfileLabel === 'function') {
+                updateHeaderProfileLabel();
+            }
+            document.querySelectorAll('a[href="profile.html"]').forEach((link) => {
+                if (link.textContent.startsWith('👤 ')) {
+                    link.textContent = '👤 Кабинет';
+                }
+            });
             showAuthView();
         }
 
         function showAuthView() {
             document.getElementById('auth-section').style.display = 'block';
             document.getElementById('account-section').style.display = 'none';
+        }
+
+        function syncHeaderName(name) {
+            if (!name) return;
+            document.querySelectorAll('a[href="profile.html"]').forEach((link) => {
+                if (link.textContent.includes('Кабинет') || link.textContent.startsWith('👤 ')) {
+                    link.textContent = `👤 ${name}`;
+                }
+            });
         }
 
         function repeatOrder(items) {
@@ -212,6 +262,7 @@
                 }
                 const user = await profRes.json();
                 setAuthSession(token, user);
+                syncHeaderName(user.name);
 
                 document.getElementById('auth-section').style.display = 'none';
                 document.getElementById('account-section').style.display = 'block';
@@ -220,6 +271,8 @@
                 document.getElementById('set-name').value = user.name || '';
                 document.getElementById('set-phone').value = user.phone || '';
                 document.getElementById('set-address').value = user.default_address || '';
+                document.getElementById('set-current-password').value = '';
+                document.getElementById('set-new-password').value = '';
 
                 const ordersRes = await fetch('/api/orders/my', {
                     headers: { Authorization: `Bearer ${token}` }
@@ -327,6 +380,7 @@
         document.getElementById('admin-add-product-form').addEventListener('submit', async (e) => {
             e.preventDefault();
             const msg = document.getElementById('adm-prod-msg');
+            msg.style.color = 'var(--plum)';
             msg.textContent = '';
             try {
                 const res = await fetch('/api/admin/products', {
@@ -360,8 +414,9 @@
 
         document.getElementById('login-form').addEventListener('submit', async (e) => {
             e.preventDefault();
-            const msg = document.getElementById('auth-message');
-            msg.textContent = '';
+            const btn = document.getElementById('login-submit-btn');
+            setAuthMessage('');
+            btn.disabled = true;
             try {
                 const res = await fetch('/api/auth/login', {
                     method: 'POST',
@@ -374,16 +429,32 @@
                 const data = await res.json();
                 if (!res.ok) throw new Error(data.error || 'Ошибка входа');
                 setAuthSession(data.token, data.user);
+                if (typeof showToast === 'function') showToast(`С возвращением, ${data.user.name || 'гость'}!`);
                 loadAccountData();
             } catch (err) {
-                msg.textContent = err.message;
+                setAuthMessage(err.message, true);
+            } finally {
+                btn.disabled = false;
             }
         });
 
         document.getElementById('register-form').addEventListener('submit', async (e) => {
             e.preventDefault();
-            const msg = document.getElementById('auth-message');
-            msg.textContent = '';
+            const btn = document.getElementById('reg-submit-btn');
+            const pass = document.getElementById('reg-password').value;
+            const passConfirm = document.getElementById('reg-password-confirm').value;
+
+            setAuthMessage('');
+            if (pass.length < 4) {
+                setAuthMessage('Пароль должен содержать минимум 4 символа', true);
+                return;
+            }
+            if (pass !== passConfirm) {
+                setAuthMessage('Пароли не совпадают', true);
+                return;
+            }
+
+            btn.disabled = true;
             try {
                 const res = await fetch('/api/auth/register', {
                     method: 'POST',
@@ -392,42 +463,77 @@
                         name: document.getElementById('reg-name').value.trim(),
                         email: document.getElementById('reg-email').value.trim(),
                         phone: document.getElementById('reg-phone').value.trim(),
-                        password: document.getElementById('reg-password').value
+                        default_address: document.getElementById('reg-address').value.trim(),
+                        password: pass
                     })
                 });
                 const data = await res.json();
                 if (!res.ok) throw new Error(data.error || 'Ошибка регистрации');
                 setAuthSession(data.token, data.user);
+                if (typeof showToast === 'function') showToast('Аккаунт создан!');
                 loadAccountData();
             } catch (err) {
-                msg.textContent = err.message;
+                setAuthMessage(err.message, true);
+            } finally {
+                btn.disabled = false;
             }
         });
 
         document.getElementById('settings-form').addEventListener('submit', async (e) => {
             e.preventDefault();
-            const msg = document.getElementById('settings-message');
-            msg.textContent = '';
+            const btn = document.getElementById('save-settings-btn');
+            const nameVal = document.getElementById('set-name').value.trim();
+            const currentPassword = document.getElementById('set-current-password').value;
+            const newPassword = document.getElementById('set-new-password').value;
+
+            setSettingsMessage('');
+            if (!nameVal) {
+                setSettingsMessage('Укажите имя', true);
+                return;
+            }
+            if (newPassword && newPassword.length < 4) {
+                setSettingsMessage('Новый пароль должен быть не короче 4 символов', true);
+                return;
+            }
+            if (newPassword && !currentPassword) {
+                setSettingsMessage('Введите текущий пароль, чтобы задать новый', true);
+                return;
+            }
+
+            btn.disabled = true;
             try {
+                const payload = {
+                    name: nameVal,
+                    phone: document.getElementById('set-phone').value.trim(),
+                    default_address: document.getElementById('set-address').value.trim()
+                };
+                if (newPassword) {
+                    payload.current_password = currentPassword;
+                    payload.new_password = newPassword;
+                }
+
                 const res = await fetch('/api/profile', {
                     method: 'PUT',
                     headers: {
                         'Content-Type': 'application/json',
                         Authorization: `Bearer ${getAuthToken()}`
                     },
-                    body: JSON.stringify({
-                        name: document.getElementById('set-name').value.trim(),
-                        phone: document.getElementById('set-phone').value.trim(),
-                        default_address: document.getElementById('set-address').value.trim()
-                    })
+                    body: JSON.stringify(payload)
                 });
                 const data = await res.json();
                 if (!res.ok) throw new Error(data.error || 'Ошибка сохранения');
+
                 setAuthSession(getAuthToken(), data.user);
                 document.getElementById('account-greeting').textContent = data.user.name || 'клиент';
-                msg.textContent = 'Настройки сохранены!';
+                document.getElementById('set-current-password').value = '';
+                document.getElementById('set-new-password').value = '';
+                syncHeaderName(data.user.name);
+                setSettingsMessage(data.message || 'Настройки сохранены!', false);
+                if (typeof showToast === 'function') showToast('Профиль обновлён');
             } catch (err) {
-                msg.textContent = err.message;
+                setSettingsMessage(err.message, true);
+            } finally {
+                btn.disabled = false;
             }
         });
 

@@ -252,21 +252,53 @@ app.put('/api/profile', async (req, res) => {
   const email = getUserEmailFromReq(req);
   if (!email) return res.status(401).json({ error: 'Необходима авторизация' });
 
-  const { name, phone, default_address } = req.body;
+  const { name, phone, default_address, current_password, new_password } = req.body;
+  const cleanName = (name || '').trim();
+  if (!cleanName) {
+    return res.status(400).json({ error: 'Имя не может быть пустым' });
+  }
+
   try {
+    const updateFields = {
+      name: cleanName,
+      phone: (phone || '').trim(),
+      default_address: (default_address || '').trim()
+    };
+
+    if (new_password) {
+      if (String(new_password).length < 4) {
+        return res.status(400).json({ error: 'Новый пароль должен содержать минимум 4 символа' });
+      }
+      if (!current_password) {
+        return res.status(400).json({ error: 'Укажите текущий пароль' });
+      }
+
+      const { data: existingUser, error: findErr } = await supabase
+        .from('profiles')
+        .select('id, password_hash')
+        .eq('email', email)
+        .single();
+
+      if (findErr || !existingUser || !verifyPassword(current_password, existingUser.password_hash)) {
+        return res.status(401).json({ error: 'Текущий пароль указан неверно' });
+      }
+
+      updateFields.password_hash = hashPassword(new_password);
+    }
+
     const { data, error } = await supabase
       .from('profiles')
-      .update({
-        name: (name || '').trim(),
-        phone: (phone || '').trim(),
-        default_address: (default_address || '').trim()
-      })
+      .update(updateFields)
       .eq('email', email)
       .select('id, name, email, phone, default_address, created_at')
       .single();
 
     if (error) throw error;
-    res.json({ message: 'Настройки сохранены', user: { ...data, is_admin: isAdminEmail(data.email) } });
+
+    res.json({
+      message: new_password ? 'Настройки и пароль сохранены' : 'Настройки сохранены',
+      user: { ...data, is_admin: isAdminEmail(data.email) }
+    });
   } catch (err) {
     console.error('Ошибка обновления профиля:', err);
     res.status(500).json({ error: 'Ошибка при сохранении настроек' });
